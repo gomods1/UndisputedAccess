@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>UndisputedAccess</AssemblyName>
+    <RootNamespace>UndisputedAccess</RootNamespace>
+    <NoWarn>CS0618;CS8632</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(MLDir)\Il2CppAssemblies\*.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Translations of the mod's own strings, keyed by the English text (tools/extract_strings.py lists them). -->
+    <EmbeddedResource Include="Lang\*.json" Exclude="Lang\strings.json" LogicalName="Lang.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="Deploy" AfterTargets="Build" Condition="'$(Deploy)'=='true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\Mods" />
+  </Target>
+</Project>

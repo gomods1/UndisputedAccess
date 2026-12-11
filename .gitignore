@@ -1,0 +1,13 @@
+bin/
+obj/
+# Decompiled game code, game text, screenshots, downloads and local backups: never published.
+/game/
+/shots/
+/downloads/
+/undisputed-backups/
+/dist/
+*.sync-conflict-*
+__pycache__/
+*.user
+.vs/
+/template_fighting.md
