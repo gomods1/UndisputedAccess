@@ -60,12 +60,12 @@ namespace UndisputedAccess.Core
             ["help_more"] = (
                 "Shift F1 opens the mod settings; on a gamepad, hold View and press Start. " +
                 "Fouls: in fights, D-pad down, the down arrow, is a headbutt and Q with down is a low blow. They cost warnings, points and then the fight. " +
-                "The foul guard holds them back: press again quickly to throw one anyway. An alarm buzz means the opponent throws a foul, two chirps a referee warning, three falling notes a lost point. " +
-                "In a clinch, rising ticks count down the time the referee allows. F4 also tells the fouls so far.",
+                "The foul guard holds them back: press again quickly to throw one anyway. A two-tone alarm means the opponent throws a foul, two bursts of radio static a referee warning, long static and a low buzz a lost point. " +
+                "In a clinch, clock ticks count down the time the referee allows. F4 also tells the fouls so far.",
                 "Mayúscula F1 abre los ajustes del mod; en el mando, mantén Vista y pulsa Start. " +
                 "Faltas: en los combates, la cruceta abajo, la flecha abajo, es un cabezazo y Q con abajo es un golpe bajo. Cuestan avisos, puntos y luego el combate. " +
-                "La protección contra faltas las retiene: pulsa otra vez rápido para lanzar una igualmente. Un zumbido de alarma es una falta del rival, dos pitidos un aviso del árbitro, tres notas descendentes un punto perdido. " +
-                "En un clinch, tics cada vez más agudos marcan el tiempo que permite el árbitro. F4 también dice las faltas hasta ahora."),
+                "La protección contra faltas las retiene: pulsa otra vez rápido para lanzar una igualmente. Una alarma de dos tonos es una falta del rival, dos ráfagas de estática de radio un aviso del árbitro, estática larga y un zumbido grave un punto perdido. " +
+                "En un clinch, tics de reloj marcan el tiempo que permite el árbitro. F4 también dice las faltas hasta ahora."),
             ["help"] = (
                 "Keyboard controller. Left stick: W A S D. D-pad: arrow keys. " +
                 "A button: Enter or J. B button: Escape, Backspace or K. X button: U. Y button: I. " +
@@ -76,12 +76,10 @@ namespace UndisputedAccess.Core
                 "A real gamepad works too, through the mod. On a gamepad, hold View and press the d-pad: up status, right distance and ring position, down round, left repeat. " +
                 "In the fight, with the default controls: U left jab, I right jab, J left hook, K right hook, N left uppercut, M right uppercut. " +
                 "Hold Q for body shots, E for power punches. Space blocks, Left Shift weaves with W A S D, C slips. Tab pauses; in the pause menu U confirms. " +
-                "Audio cues: the opponent's punches beep on the side of the hand that throws them, high for head, low for body, gliding down for hooks and up for uppercuts, harsher for power punches. " +
-                "Ticks mark distance changes, knocks mark the ropes and corners. " +
-                "A soft tick follows the opponent: faster and louder the closer they are, on the side they are, higher in front of you, lower behind you. Two notes mark the opponent's guard, high or low; a falling note when it drops. " +
+                "Sounds tell the fight: a whoosh when the opponent throws, a crisp snap when you land, an electric zap when you are hit, a metal clang when you block, higher for the head and lower for the body, on the side where it happens. The sound lessons, Shift F11, teach every one. " +
                 "Mod keys: F1 help. F2 status, health and stamina; Shift F2 traits. F3 distance and position in the ring; Shift F3 opponent locator on or off. F4 round, time and score. " +
                 "F5 repeat last. F6 read the whole screen. F7 audio cues on or off. Shift F7 cue volume. F8 fight speech verbosity. " +
-                "F9 describe the current control scheme. F10 virtual controller on or off. F11 and Shift F11: cue glossary, hear every sound with its meaning. " +
+                "F9 describe the current control scheme. F10 virtual controller on or off. F11 sound glossary, Shift F11 sound lessons. " +
                 "Control plus up or down arrow reads the review buffer line by line, control plus left or right changes buffer.",
                 "Mando por teclado. Stick izquierdo: W A S D. Cruceta: flechas. " +
                 "Botón A: Intro o J. Botón B: Escape, Retroceso o K. Botón X: U. Botón Y: I. " +
@@ -92,12 +90,10 @@ namespace UndisputedAccess.Core
                 "También funciona un mando real, a través del mod. En el mando, mantén Vista y pulsa la cruceta: arriba estado, derecha distancia y posición, abajo asalto, izquierda repetir. " +
                 "En el combate, con los controles por defecto: U jab izquierdo, I jab derecho, J gancho izquierdo, K gancho derecho, N uppercut izquierdo, M uppercut derecho. " +
                 "Mantén Q para golpes al cuerpo, E para golpes potentes. Espacio bloquea, Mayúscula izquierda esquiva con W A S D, C para slip. Tabulador pausa; en la pausa U confirma. " +
-                "Sonidos: los golpes del rival suenan del lado de la mano que golpea, agudos a la cabeza, graves al cuerpo, bajando en ganchos y subiendo en uppercuts, más ásperos si son potentes. " +
-                "Los tics marcan cambios de distancia, los golpes secos marcan cuerdas y esquinas. " +
-                "Un tic suave sigue al rival: más rápido y más fuerte cuanto más cerca está, del lado en que está, más agudo delante de ti, más grave detrás. Dos notas marcan la guardia del rival, alta o baja; una nota descendente cuando la baja. " +
+                "Los sonidos cuentan el combate: un silbido cuando el rival lanza, un chasquido seco cuando conectas, una descarga eléctrica cuando te dan, un golpe metálico cuando bloqueas, más agudos en la cabeza y más graves en el cuerpo, del lado donde ocurre. Las lecciones de sonidos, Mayúscula F11, los enseñan todos. " +
                 "Teclas del mod: F1 ayuda. F2 estado, salud y resistencia; Mayúsculas F2 rasgos. F3 distancia y posición en el ring; Mayúscula F3 activar o desactivar el localizador del rival. F4 asalto, tiempo y puntuación. " +
                 "F5 repetir lo último. F6 leer toda la pantalla. F7 activar o desactivar sonidos de ayuda. Mayúscula F7 volumen de sonidos. F8 nivel de voz en combate. " +
-                "F9 describir los controles del combate. F10 activar o desactivar el mando virtual. F11 y Mayúscula F11: glosario de sonidos, escucha cada sonido con su significado. " +
+                "F9 describir los controles del combate. F10 activar o desactivar el mando virtual. F11 glosario de sonidos, Mayúscula F11 lecciones de sonidos. " +
                 "Control más flecha arriba o abajo lee el búfer de revisión línea a línea, control más izquierda o derecha cambia de búfer."),
         };
 

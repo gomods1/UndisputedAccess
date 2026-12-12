@@ -152,6 +152,45 @@ uses his/her ("Taylor lands a right hook to her ribs").
 - `Speech.HoldFight` removed (fight messages no longer wait for exchanges to end), on the user's request.
 - `Loc.F(en, es, args)`: sentence templates; `extract_strings.py` collects them.
 
+## Session 6 (2026-12-12): genny-reloaded cues, the tutorial by ear, quieter speech (0.2.0)
+
+The user's requests: the speech was too verbose and noisy in exchanges; replace the cues with genny-reloaded sounds, a different
+cue for hitting and for being hit, one per body part (higher or lower by height), more cues so the speech can be quiet; a
+tutorial about the cues for blind players, played in the game's tutorial, and a cue glossary. Then: **no marimba**, and (second
+round) the cues must not be confusable with the game's own fight sounds and must not be musical; whooshes are good; the
+tutorial must teach how to play with the mod, replacing the game's sight-oriented messages; release when done.
+
+- `sounds/make_cues.py` → `sounds/cues/cues.json` → 100 WAVs from genny-reloaded's procedural effects only (noise snaps,
+  clicks, zap, sword clash, whoosh/swoosh, switch, knock, keyboard, zipper, glass_break, fire crackle, charge, static, alarm,
+  error, solenoid, clock_tick, chirp, pop, riser, explosion), embedded as `Cues.<name>.wav`; `Audio/Cues.cs` loads them (and
+  overrides from `UserData/UndisputedAccess/cues`). No drum kit, no orchestra, no breath, no bell (the game rings its own; the
+  live/over cues are gone). AudioEngine: delayed voices, soft limiter, 24 voices.
+- `Fight/HitCues.cs`: one outcome per punch from `onPunchReceivedFrom` (zone, damage), `onPunchBlocked`, `onPunchDodged`,
+  `onPunchMissed`, `onPunchLanded` (fallback after 80 ms). Verified in quick fights (Ali vs Usyk, brawl bot): zones arrive for
+  both boxers, the zone side is the hit boxer's own side, blocks only come through `onPunchBlocked` (fires on the blocker),
+  counters both ways; with the bot blocking, `you_blocked_*` fires.
+- Range in/out replaces the five band ticks; the locator is quiet 0.9 s after any punch, during lessons and while a tutorial
+  dialogue is up; guard cues wait 300 ms and skip exchanges.
+- Speech: commentary default 1 (migration `SettingsVersion` 2), "stunned" and non-big counters/combos at level 2; messages with a
+  cue (`FightReader.Cued`) only at verbosity 3; short round summary (verdict and punches; health and stamina come from the
+  recovery screen). A 70 s test fight spoke 5 lines.
+- `UI/SoundGuide.cs`: 11 lessons and the glossary (F11; Shift F11 all lessons; first two items of the mod settings).
+- `Fight/TutorialScript.cs`: the coach's dialogue (welcome, each chapter's lines) and the drills' tips are replaced by the
+  mod's lines (keys and sounds), matched on the text element's raw text (icons still tags, so its letters match the game's
+  string for the key in the loaded language); tip headers and countdown bar values dropped; the combination tips become key
+  lists (their icons cycled between buttons and stick directions and were re-read). Ctrl+Shift+D writes `dump_tutorial.txt` (chapters, stages, keys, texts).
+  Body block confirmed from the game's own text (`TUTORIAL_BODY_BLOCKS`): hold LB while blocking with RT.
+- Tutorial flow verified: welcome replaced (its skip question kept), jab chapter replaced (both paragraphs), lessons after the
+  coach's words, Escape stops and "Enter, or A, continues" follows, the guard, aim and body tips replaced, the jab drill's
+  sounds (too far, whiff, range, five snaps with pops, "Drill complete" and the rush), the one-two and free-combination
+  chapters with their tips, then the get-up chapter (this build goes Combos → get-up minigame next).
+- MenuReader: lines whose only change is a number are not re-read; the mod's tutorial lines are never shortened.
+- Translations: all new strings in fr, it, de, pl, ru, zh-Hans, zh-Hant (translated by subagents from the English and Spanish).
+
+Not verified: the later tutorial chapters in place (blocking, counters, pressure, adrenaline, knockout), how the new
+sounds feel to a human ear (only measured: level, brightness, pitch order by zone), the lesson pacing with the user's speech
+rate (0.055 s per character assumed).
+
 ## Next steps
 
 1. Career fight: coach advice between rounds, coach card label/grade pairing.

@@ -10,6 +10,8 @@
   <ItemGroup>
     <!-- Translations of the mod's own strings, keyed by the English text (tools/extract_strings.py lists them). -->
     <EmbeddedResource Include="Lang\*.json" Exclude="Lang\strings.json" LogicalName="Lang.%(Filename)%(Extension)" />
+    <!-- The cues, made with genny-reloaded (sounds/make_cues.py). -->
+    <EmbeddedResource Include="..\..\sounds\cues\*.wav" LogicalName="Cues.%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="Deploy" AfterTargets="Build" Condition="'$(Deploy)'=='true'">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\Mods" />

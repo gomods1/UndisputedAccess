@@ -1,3 +1,4 @@
+using System;
 using MelonLoader;
 
 namespace UndisputedAccess.Core
@@ -9,8 +10,8 @@ namespace UndisputedAccess.Core
         private static MelonPreferences_Entry<bool> _debug, _padEnabled, _disableGameKeyboard, _cues, _hideOtherPads, _relativeMove, _locator,
             _foulSpeech, _foulCues, _clinchTimer, _kneeGuard;
         private static MelonPreferences_Entry<string> _backend, _language;
-        private static MelonPreferences_Entry<int> _fightVerbosity, _foulGuard, _commentary;
-        private static MelonPreferences_Entry<float> _cueVolume;
+        private static MelonPreferences_Entry<int> _fightVerbosity, _foulGuard, _commentary, _settingsVersion;
+        private static MelonPreferences_Entry<float> _cueVolume, _speechCharSeconds;
 
         internal static bool Debug => _debug?.Value ?? false;
         internal static bool PadEnabled { get => _padEnabled.Value; set { _padEnabled.Value = value; Save(); } }
@@ -31,13 +32,16 @@ namespace UndisputedAccess.Core
         internal static bool FoulSpeech { get => _foulSpeech?.Value ?? true; set { _foulSpeech.Value = value; Save(); } }
         /// <summary>Cues for illegal blows (yours, the opponent's), warnings and deductions.</summary>
         internal static bool FoulCues { get => _foulCues?.Value ?? true; set { _foulCues.Value = value; Save(); } }
-        /// <summary>Rising ticks while a clinch runs toward the referee's time limit.</summary>
+        /// <summary>Clock ticks while a clinch runs toward the referee's time limit.</summary>
         internal static bool ClinchTimer { get => _clinchTimer?.Value ?? true; set { _clinchTimer.Value = value; Save(); } }
         /// <summary>At the take-a-knee limit, taking a knee needs a double tap.</summary>
         internal static bool KneeGuard { get => _kneeGuard?.Value ?? true; set { _kneeGuard.Value = value; Save(); } }
 
         /// <summary>Fight commentary: 0 off, 1 big moments, 2 play by play, 3 everything (every punch, footwork, guard).</summary>
-        internal static int Commentary { get => _commentary?.Value ?? 2; set { _commentary.Value = value; Save(); } }
+        internal static int Commentary { get => _commentary?.Value ?? 1; set { _commentary.Value = value; Save(); } }
+
+        /// <summary>Seconds a screen reader takes per character, to lay the sound lessons' sounds after their words.</summary>
+        internal static float SpeechCharSeconds => Math.Max(0.01f, _speechCharSeconds?.Value ?? 0.055f);
 
         internal static void Init()
         {
@@ -56,8 +60,17 @@ namespace UndisputedAccess.Core
             _foulGuard = _cat.CreateEntry("FoulGuard", 1, description: "Headbutts and low blows from the controller in fights (d-pad down, LB + d-pad down by default): 0 allowed, 1 a single press is blocked and a quick second press throws it, 2 always blocked.");
             _foulSpeech = _cat.CreateEntry("FoulAnnouncements", true, description: "Speak fouls, referee warnings, point deductions and fouls the referee did not see.");
             _foulCues = _cat.CreateEntry("FoulCues", true, description: "Cues for illegal blows, referee warnings and point deductions.");
-            _clinchTimer = _cat.CreateEntry("ClinchTimerCue", true, description: "Rising ticks while a clinch runs toward the referee's time limit.");
-            _commentary = _cat.CreateEntry("Commentary", 2, description: "Fight commentary: 0 off, 1 big moments only, 2 play by play, 3 everything (every punch, footwork and guard).");
+            _clinchTimer = _cat.CreateEntry("ClinchTimerCue", true, description: "Clock ticks while a clinch runs toward the referee's time limit.");
+            _commentary = _cat.CreateEntry("Commentary", 1, description: "Fight commentary: 0 off, 1 big moments only (default: the cues tell every punch), 2 play by play, 3 everything (every punch, footwork and guard).");
+            _speechCharSeconds = _cat.CreateEntry("SpeechSecondsPerCharacter", 0.055f, description: "How long your screen reader takes per character (0.055 is about 180 words a minute; lower it for faster speech). The sound lessons and the glossary play each sound after its words.");
+            _settingsVersion = _cat.CreateEntry("SettingsVersion", 0, description: "Internal: settings migrations already applied.");
+            if (_settingsVersion.Value < 2)
+            {
+                // 0.2: the new hit cues tell every punch, so the commentary drops to big moments.
+                if (_commentary.Value == 2) _commentary.Value = 1;
+                _settingsVersion.Value = 2;
+                Save();
+            }
             _kneeGuard = _cat.CreateEntry("TakeAKneeGuard", true, description: "Once you are at the take-a-knee limit, taking a knee needs a quick second press.");
         }
 

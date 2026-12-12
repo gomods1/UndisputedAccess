@@ -194,6 +194,7 @@ namespace UndisputedAccess.Fight
             MeFemale = ReadFemale(_me);
             OppFemale = ReadFemale(_opp);
             Commentator.Reset(_me, _opp, _tut == null && !_online, Surname(_me), Surname(_opp));
+            HitCues.Reset(_me, _opp);
             Subscribe();
             Fouls.Reset(_fm, _me, _opp, Name(_opp));
             Buffers.FightLog.Clear();
@@ -329,6 +330,7 @@ namespace UndisputedAccess.Fight
 
             if (live)
             {
+                HitCues.Tick(now);
                 IncomingPunch();
                 OwnPunch();
                 Distance(dist, mp, op);
@@ -430,10 +432,13 @@ namespace UndisputedAccess.Fight
                     break;
                 case FightState.FightLoop:
                     if (from == FightState.KnockedDown || from == FightState.DamageCheck || from == FightState.Deduction)
+                    {
+                        if (from == FightState.KnockedDown) Cues.Play("getup");
                         Speech.Fight(Loc.L("Fight on", "Continúa el combate"), "state", 1, 3f, true);
+                    }
                     else if (_fm != null)
                     {
-                        Cues.Play("live");
+                        // The game rings its own bell: no cue of ours.
                         _announceRound = true;
                         _announceRoundAt = Time.unscaledTime + 0.7f;
                         _roundLiveAt = Time.unscaledTime;
@@ -458,7 +463,6 @@ namespace UndisputedAccess.Fight
                     if (_summarisedRound != _fm?.roundNumber)
                     {
                         _summarisedRound = _fm?.roundNumber ?? -1;
-                        Cues.Play("over");
                         Speech.Fight(RoundSummary(), "state", 1, 8f, true);
                     }
                     break;
@@ -525,7 +529,27 @@ namespace UndisputedAccess.Fight
         private static string Corner(BoxerCore b) =>
             b.boxerID == BoxerID.BoxerOne ? Loc.L("red corner", "esquina roja") : Loc.L("blue corner", "esquina azul");
 
+        /// <summary>
+        /// The end-of-round line, kept short: verdict and punches landed. The full version
+        /// (damage, heart rate, fouls) goes to the fight log buffer; F2 tells it at any time.
+        /// </summary>
         private static string RoundSummary()
+        {
+            string full = RoundSummaryFull();
+            Buffers.FightLog.Add(full);
+            if (Config.FightVerbosity >= 3) return full;
+            var sb = new StringBuilder();
+            sb.Append(Loc.L("End of round ", "Fin del asalto ")).Append(RoundNo()).Append(". ");
+            string verdict = Commentator.RoundVerdict();
+            if (verdict.Length > 0) sb.Append(verdict).Append(' ');
+            // Health and stamina follow on the recovery screen, read right after.
+            sb.Append(Loc.F("Landed: you {0} of {1}, {2} {3} of {4}.", "Conectados: tú {0} de {1}, {2} {3} de {4}.", _myLanded, _myThrown, Surname(_opp), _oppLanded, _oppThrown));
+            string fouls = Fouls.Text();
+            if (fouls.Length > 0) sb.Append(' ').Append(fouls);
+            return sb.ToString();
+        }
+
+        private static string RoundSummaryFull()
         {
             var sb = new StringBuilder();
             sb.Append(Loc.L("End of round ", "Fin del asalto ")).Append(RoundNo()).Append(". ");
@@ -540,9 +564,7 @@ namespace UndisputedAccess.Fight
               .Append(Loc.L("stamina ", "resistencia ")).Append((int)Pct(_opp.boxerStamina)).Append(", ").Append(DamageText(_opp)).Append('.');
             string fouls = Fouls.Text();
             if (fouls.Length > 0) sb.Append(' ').Append(fouls);
-            string s = sb.ToString();
-            Buffers.FightLog.Add(s);
-            return s;
+            return sb.ToString();
         }
 
         // ---------------------------------------------------------------- events from the game
@@ -575,6 +597,7 @@ namespace UndisputedAccess.Fight
                 Log.Info("Subscribed to boxer events.");
             }
             catch (Exception ex) { Log.Warn("Boxer event subscription failed, using polling only: " + ex.Message); }
+            HitCues.Subscribe(_me, _opp);
             if (Commentator.Active) Commentator.Subscribe(_me, _opp);
         }
 
@@ -585,7 +608,7 @@ namespace UndisputedAccess.Fight
 
         private static void OnLanded(bool mine, Punch p)
         {
-            if (mine) { _myLanded++; Cues.Play("hit", 0f, 0.8f); } else _oppLanded++;
+            if (mine) _myLanded++; else _oppLanded++;
             string w = PunchWords(p);
             string line = mine ? Loc.L("You landed ", "Conectaste ") + w : Name(_opp) + Loc.L(" landed ", " conectó ") + w;
             if (p.counter) line += Loc.L(", counter", ", contragolpe");
@@ -604,10 +627,10 @@ namespace UndisputedAccess.Fight
             if (mine != theirs) onMe = theirs;
             if (Time.unscaledTime - _counterAt < 0.5f) return;
             _counterAt = Time.unscaledTime;
-            Cues.Play("counter", onMe ? 0f : OpponentPan() * 0.5f, 0.9f);
+            HitCues.Counter(onMe);
             string line = onMe ? Name(_opp) + Loc.L(" countered you", " te contragolpeó") : Loc.L("Counter!", "¡Contragolpe!");
             Buffers.FightLog.Add(line);
-            if (!onMe && !Commentator.Active) Speech.Fight(line, "counter", 2, 1f);
+            if (!onMe && !Commentator.Active) Speech.Fight(line, "counter", Cued(2), 1f);
         }
 
         /// <summary>A new cut: a sighted player sees the blood and the cut marker on the damage display.</summary>
@@ -698,8 +721,7 @@ namespace UndisputedAccess.Fight
             }
             catch { }
             bool yours = oppBlocking && !meBlocking ? true : meBlocking && !oppBlocking ? false : mePunching && !oppPunching ? true : oppPunching && !mePunching ? false : mine;
-            Log.Event($"Punch blocked event on {(mine ? "player" : "opponent")}; blocking me {meBlocking} opp {oppBlocking}, punching me {mePunching} opp {oppPunching} -> {(yours ? "your" : "their")} punch");
-            if (yours) Cues.Play("blocked", OpponentPan() * 0.5f, 0.9f);
+            if (Config.Debug) Log.Event($"Punch blocked event on {(mine ? "player" : "opponent")}; blocking me {meBlocking} opp {oppBlocking}, punching me {mePunching} opp {oppPunching} -> {(yours ? "your" : "their")} punch");
             Buffers.FightLog.Add(yours ? Loc.L("Your punch was blocked", "Tu golpe fue bloqueado") : Loc.L("You blocked", "Bloqueaste"));
         }
 
@@ -708,7 +730,8 @@ namespace UndisputedAccess.Fight
             Log.Event("Clinch state " + c);
             string name = c.ToString();
             bool on = !(name == "None" || name == "Exit" || name == "Ended" || name == "Idle");
-            if (on && !_clinch) { Cues.Play("clinch"); if (!Commentator.Active) Speech.Fight(Loc.L("Clinch", "Clinch"), "clinch", 2, 1.5f); }
+            if (on && !_clinch) { Cues.Play("clinch"); if (!Commentator.Active) Speech.Fight(Loc.L("Clinch", "Clinch"), "clinch", Cued(2), 1.5f); }
+            else if (!on && _clinch) Cues.Play("clinch_break");
             _clinch = on;
         }
 
@@ -741,6 +764,7 @@ namespace UndisputedAccess.Fight
             if (id == _oppPunchId) return;
             _oppPunchId = id;
             if (p.IsEmpty() || p.punchType == Punch.PunchType.None) return;
+            HitCues.Exchange();
             if (p.feint)
             {
                 Cues.Play("feint", Mathf.Clamp((p.handUsed == Punch.HandUsed.Left ? 0.55f : p.handUsed == Punch.HandUsed.Right ? -0.55f : 0f) + OpponentPan() * 0.5f, -1f, 1f), 0.8f);
@@ -768,6 +792,7 @@ namespace UndisputedAccess.Fight
             ushort id = p.id;
             if (id == _myPunchId) return;
             _myPunchId = id;
+            if (!p.IsEmpty()) HitCues.Exchange();
             if (!_subscribed && !p.IsEmpty()) _myThrown++;
             if (!p.IsEmpty() && p.punchType == Punch.PunchType.Illegal) Fouls.OwnIllegal(p);
             // Learning aid in the tutorial: a punch thrown from too far away cannot land.
@@ -782,6 +807,8 @@ namespace UndisputedAccess.Fight
                 }
             }
         }
+
+        internal static float OpponentPanPublic() { try { return _me != null && _opp != null ? OpponentPan() : 0f; } catch { return 0f; } }
 
         /// <summary>Opponent's bearing relative to where the player's boxer faces: -1 left, +1 right.</summary>
         private static float OpponentPan()
@@ -826,8 +853,12 @@ namespace UndisputedAccess.Fight
             float now = Time.unscaledTime;
             if (now - _bandAt < 0.4f) return;
             _bandAt = now;
+            int was = _band;
             _band = b;
-            Cues.Play("band" + b, OpponentPan() * 0.6f, 0.9f);
+            // Only the edge of punching range is a cue (the locator gives the rest); not while the boxers are placed.
+            if (was < 0 || now - _roundLiveAt < 3f || _clinch) return;
+            if (was >= 3 && b <= 2) Cues.Play("range_in", OpponentPan() * 0.6f, 0.9f);
+            else if (was <= 2 && b >= 3) Cues.Play("range_out", OpponentPan() * 0.6f, 0.8f);
         }
 
         /// <summary>How far in front of the player's boxer the opponent is: +1 straight ahead, 0 beside, -1 behind.</summary>
@@ -845,10 +876,12 @@ namespace UndisputedAccess.Fight
         /// </summary>
         private static void Locator(float now, float dist)
         {
-            if (!Config.Locator || _clinch || now < _nextLocator) return;
+            if (!Config.Locator || _clinch || now < _nextLocator || UI.SoundGuide.Open || TutorialCoach.DialogueUp) return;
             try { if (_tut != null && !_me.isControlled) return; } catch { }
             float t = Mathf.Clamp01((dist - 0.7f) / 2.3f);
-            _nextLocator = now + Mathf.Lerp(0.15f, 0.9f, t);
+            _nextLocator = now + Mathf.Lerp(0.22f, 0.9f, t);
+            // While punches fly, the hit cues have the floor.
+            if (now < HitCues.ExchangeUntil) return;
             Cues.Play(Cues.Locator(OpponentDot()), Mathf.Clamp(OpponentPan() * 1.3f, -1f, 1f), Mathf.Lerp(0.9f, 0.55f, t));
         }
 
@@ -862,8 +895,9 @@ namespace UndisputedAccess.Fight
             try { g = _opp.isBlockingHigh ? 1 : _opp.isBlockingLow ? 2 : _opp.isBlocking ? 1 : 0; } catch { return; }
             float now = Time.unscaledTime;
             if (g != _oppGuardSeen) { _oppGuardSeen = g; _oppGuardSince = now; }
-            if (g == _oppGuard || now - _oppGuardSince < 0.15f) return;
+            if (g == _oppGuard || now - _oppGuardSince < 0.3f) return;
             _oppGuard = g;
+            if (now < HitCues.ExchangeUntil) return;
             Cues.Play(g == 1 ? "opp_guard_high" : g == 2 ? "opp_guard_low" : "opp_guard_down", OpponentPan() * 0.5f, 0.8f);
         }
 
@@ -885,7 +919,7 @@ namespace UndisputedAccess.Fight
         private static void OnOpponentStance(bool southpaw)
         {
             if (Commentator.Active) return;
-            Speech.Fight(Name(_opp) + (southpaw ? Loc.L(" switched to southpaw", " cambió a guardia zurda") : Loc.L(" switched to orthodox", " cambió a guardia diestra")), "stance", 2, 2f);
+            Speech.Fight(Name(_opp) + (southpaw ? Loc.L(" switched to southpaw", " cambió a guardia zurda") : Loc.L(" switched to orthodox", " cambió a guardia diestra")), "stance", 3, 2f);
         }
 
         // ---------------------------------------------------------------- ring model
@@ -981,7 +1015,7 @@ namespace UndisputedAccess.Fight
                     if (mine == 2 && Time.unscaledTime - _cornerSpokenAt > 6f && !Commentator.Active)
                     {
                         _cornerSpokenAt = Time.unscaledTime;
-                        Speech.Fight(Loc.L("You are in a corner", "Estás en una esquina"), "rope", 2, 1.5f);
+                        Speech.Fight(Loc.L("You are in a corner", "Estás en una esquina"), "rope", Cued(2), 1.5f);
                     }
                 }
                 _myRope = mine;
@@ -997,7 +1031,7 @@ namespace UndisputedAccess.Fight
                     if (theirs == 2 && Time.unscaledTime - _oppCornerSpokenAt > 6f && !Commentator.Active)
                     {
                         _oppCornerSpokenAt = Time.unscaledTime;
-                        Speech.Fight(Name(_opp) + Loc.L(" is in a corner", " está en una esquina"), "opprope", 2, 1.5f);
+                        Speech.Fight(Name(_opp) + Loc.L(" is in a corner", " está en una esquina"), "opprope", Cued(2), 1.5f);
                     }
                 }
                 _oppRope = theirs;
@@ -1051,13 +1085,13 @@ namespace UndisputedAccess.Fight
         private static void Conditions()
         {
             bool meDazed = _me.isDazed, oppDazed = _opp.isDazed;
-            if (meDazed && !_meDazed) { Cues.Play("self_hurt"); Speech.Fight(Loc.G(MeFemale, "You are hurt! Defend", "¡Estás tocado! Defiéndete", "¡Estás tocada! Defiéndete"), "hurt", 1, 2f, true); }
-            if (oppDazed && !_oppDazed) { Cues.Play("opp_hurt", OpponentPan() * 0.5f); Speech.Fight(Loc.G(OppFemale, "{0} is hurt!", "¡{0} está tocado!", "¡{0} está tocada!", Name(_opp)), "opphurt", 1, 2f, true); }
+            if (meDazed && !_meDazed) { Cues.Play("self_hurt"); Speech.Fight(Loc.G(MeFemale, "You are hurt! Defend", "¡Estás tocado! Defiéndete", "¡Estás tocada! Defiéndete"), "hurt", Cued(1), 2f, true); }
+            if (oppDazed && !_oppDazed) { Cues.Play("opp_hurt", OpponentPan() * 0.5f); Speech.Fight(Loc.G(OppFemale, "{0} is hurt!", "¡{0} está tocado!", "¡{0} está tocada!", Name(_opp)), "opphurt", Cued(1), 2f, true); }
             _meDazed = meDazed; _oppDazed = oppDazed;
 
             bool meGassed = _me.isGassed, oppGassed = _opp.isGassed;
-            if (meGassed && !_meGassed) { Cues.Play("stamina_low"); Speech.Fight(Loc.G(MeFemale, "You are gassed", "Estás agotado", "Estás agotada"), "gassed", 1, 3f); }
-            if (oppGassed && !_oppGassed) Speech.Fight(Loc.G(OppFemale, "{0} is gassed", "{0} está agotado", "{0} está agotada", Name(_opp)), "oppgassed", 2, 3f);
+            if (meGassed && !_meGassed) { Cues.Play("stamina_low"); Speech.Fight(Loc.G(MeFemale, "You are gassed", "Estás agotado", "Estás agotada"), "gassed", Cued(1), 3f); }
+            if (oppGassed && !_oppGassed) { Cues.Play("opp_gassed", OpponentPan() * 0.6f); Speech.Fight(Loc.G(OppFemale, "{0} is gassed", "{0} está agotado", "{0} está agotada", Name(_opp)), "oppgassed", Cued(2), 3f); }
             _meGassed = meGassed; _oppGassed = oppGassed;
 
 
@@ -1068,7 +1102,7 @@ namespace UndisputedAccess.Fight
             {
                 _staminaArmed = false; _staminaWarnAt = now;
                 Cues.Play("stamina_low");
-                Speech.Fight(Loc.L("Stamina low", "Resistencia baja"), "stamina", 2, 2f);
+                Speech.Fight(Loc.L("Stamina low", "Resistencia baja"), "stamina", Cued(2), 2f);
             }
             else if (sta > 45) _staminaArmed = true;
             float hp = HealthPct(_me);
@@ -1076,7 +1110,7 @@ namespace UndisputedAccess.Fight
             {
                 _healthArmed = false; _healthWarnAt = now;
                 Cues.Play("health_low");
-                Speech.Fight(Loc.L("Health critical", "Salud crítica"), "health", 1, 2f);
+                Speech.Fight(Loc.L("Health critical", "Salud crítica"), "health", Cued(1), 2f);
             }
             else if (hp > 45) _healthArmed = true;
             float blk = Pct(_me.blockHealth);
@@ -1084,7 +1118,7 @@ namespace UndisputedAccess.Fight
             {
                 _guardArmed = false; _guardWarnAt = now;
                 Cues.Play("guard_broken");
-                Speech.Fight(Loc.L("Your guard is breaking", "Tu guardia se rompe"), "guard", 2, 2f);
+                Speech.Fight(Loc.L("Your guard is breaking", "Tu guardia se rompe"), "guard", Cued(2), 2f);
             }
             else if (blk > 45) _guardArmed = true;
             float ohp = HealthPct(_opp);
@@ -1092,15 +1126,15 @@ namespace UndisputedAccess.Fight
             {
                 _oppHealthArmed = false; _oppHealthWarnAt = now;
                 Cues.Play("opp_health_low", OpponentPan() * 0.5f);
-                Speech.Fight(Name(_opp) + Loc.L(" health critical", ": salud crítica"), "opphealth", 2, 2f);
+                Speech.Fight(Name(_opp) + Loc.L(" health critical", ": salud crítica"), "opphealth", Cued(2), 2f);
             }
             else if (ohp > 45) _oppHealthArmed = true;
             // Lasting damage: the maximum health falls as the fight goes on and never comes back.
             int mh = Step(MaxHealthPct(_me));
-            if (mh < _myHealthStep) Speech.Fight(Loc.L("Your damage: maximum health below ", "Tu daño: salud máxima bajo ") + (mh + 1) * 25, "maxhealth", 2, 3f);
+            if (mh < _myHealthStep) Speech.Fight(Loc.L("Your damage: maximum health below ", "Tu daño: salud máxima bajo ") + (mh + 1) * 25, "maxhealth", 3, 3f);
             _myHealthStep = Math.Min(_myHealthStep, mh);
             int omh = Step(MaxHealthPct(_opp));
-            if (omh < _oppHealthStep) Speech.Fight(Name(_opp) + Loc.L(": maximum health below ", ": salud máxima bajo ") + (omh + 1) * 25, "oppmaxhealth", 2, 3f);
+            if (omh < _oppHealthStep) Speech.Fight(Name(_opp) + Loc.L(": maximum health below ", ": salud máxima bajo ") + (omh + 1) * 25, "oppmaxhealth", 3, 3f);
             _oppHealthStep = Math.Min(_oppHealthStep, omh);
         }
 
@@ -1120,6 +1154,9 @@ namespace UndisputedAccess.Fight
             catch { return 100; }
         }
 
+        /// <summary>The speech level for a message that also has a cue: with the cues on, it is only spoken at the verbose level.</summary>
+        internal static int Cued(int level) => Config.Cues ? 3 : level;
+
         /// <summary>Quarter steps: 3 = 75 to 100, 2 = 50 to 75, 1 = 25 to 50, 0 = below 25.</summary>
         private static int Step(float pct) => pct >= 75 ? 3 : pct >= 50 ? 2 : pct >= 25 ? 1 : 0;
 
@@ -1130,7 +1167,7 @@ namespace UndisputedAccess.Fight
             if (left == 30 || left == 10)
             {
                 _lastTimeAnnounced = left;
-                Speech.Fight(left + Loc.L(" seconds", " segundos"), "time", 1, 2f);
+                Speech.Fight(left + Loc.L(" seconds", " segundos"), "time", left == 10 ? 2 : 3, 2f);
             }
         }
 

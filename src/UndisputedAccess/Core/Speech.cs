@@ -34,6 +34,29 @@ namespace UndisputedAccess.Core
             public float Expires;
         }
 
+        private static float _busyUntil;
+
+        /// <summary>
+        /// When the screen reader should be done with everything sent so far (an estimate from the text length and
+        /// Config.SpeechCharSeconds): the sound lessons lay each sound after its words.
+        /// </summary>
+        internal static float BusyUntil => _busyUntil;
+
+        private static readonly List<(float at, string text)> Sent = new List<(float, string)>();
+
+        /// <summary>True when a message containing <paramref name="fragment"/> was sent in the last <paramref name="seconds"/>.</summary>
+        internal static bool SentRecently(string fragment, float seconds)
+        {
+            if (string.IsNullOrEmpty(fragment)) return false;
+            float now = Time.unscaledTime;
+            for (int i = Sent.Count - 1; i >= 0; i--)
+            {
+                if (now - Sent[i].at > seconds) break;
+                if (Sent[i].text.IndexOf(fragment, StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            }
+            return false;
+        }
+
         internal static bool Ready => Prism.Ready;
         internal static string BackendName => Prism.BackendName;
         internal static string LastSpoken => _last;
@@ -122,6 +145,10 @@ namespace UndisputedAccess.Core
                 // Joined lines that already end in a question or exclamation mark: "fight?." reads as "fight?".
                 string text = System.Text.RegularExpressions.Regex.Replace(p.Text.Replace("?.", "?").Replace("!.", "!").Replace(":.", ":"), @"(?<!\.)\.\.(?!\.)", ".");
                 _last = text;
+                float est = 0.2f + text.Length * Config.SpeechCharSeconds;
+                _busyUntil = (p.Interrupt ? now : Math.Max(now, _busyUntil)) + est;
+                Sent.Add((now, text));
+                if (Sent.Count > 30) Sent.RemoveAt(0);
                 Log.Speech(text, p.Interrupt);
                 Prism.Speak(text, p.Interrupt, true);
             }

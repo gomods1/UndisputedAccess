@@ -75,7 +75,9 @@ namespace UndisputedAccess.UI
                 if (exclude != null && exclude(t.transform)) continue;
                 if (!includePrompts && t.GetComponentInParent<Il2CppSCI.Undisputed.UI.UIPrompt>() != null) continue;
                 Vector3 p = t.transform.position;
-                string raw = WithIcons(t, t.text ?? "");
+                // The tutorial's coach lines and tips, told the mod's way (matched before icons become words).
+                string mine = Fight.TutorialScript.RewriteRaw(t.text);
+                string raw = mine ?? WithIcons(t, t.text ?? "");
                 if (splitLines && raw.IndexOf((char)10) >= 0)
                 {
                     float y = p.y;
@@ -90,7 +92,8 @@ namespace UndisputedAccess.UI
                 }
                 string s = Speech.Clean(raw);
                 if (s.Length == 0 || IsNoise(s)) continue;
-                s += BarValue(t.transform);
+                // A bar's value goes with its label; not with the mod's tutorial lines (a tip's countdown bar).
+                if (mine == null) s += BarValue(t.transform);
                 lines.Add(new Line { Text = s, X = p.x, Y = p.y, Owner = t.transform });
             }
             if (sort)

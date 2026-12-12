@@ -38,8 +38,8 @@ namespace UndisputedAccess.Fight
                 _progressStep = 0;
                 _nextLeft = 0; _nextRight = Time.unscaledTime + 0.06f;
                 Speech.Say(Loc.L("Get up! ", "¡Levántate! ") + Prompts.ButtonWords("LT") + Loc.L(" raises the left marker, ", " sube el marcador izquierdo y ") + Prompts.ButtonWords("RT") +
-                           Loc.L(" the right one; they sink when you let go. Low tick, left marker; high tick, right marker. Tick in the centre: on target. Tick to the left: too low, hold. Tick to the right: too high, let go. Faster the further off.",
-                                 " el derecho; bajan al soltar. Tic grave, marcador izquierdo; tic agudo, marcador derecho. Tic en el centro: en la zona. Tic a la izquierda: demasiado bajo, mantén. Tic a la derecha: demasiado alto, suelta. Más rápido cuanto más lejos."));
+                           Loc.L(" the right one; they sink when you let go. Low click, left marker; high click, right marker. Tick in the centre: on target. Tick to the left: too low, hold. Tick to the right: too high, let go. Faster the further off.",
+                                 " el derecho; bajan al soltar. Clic grave, marcador izquierdo; clic agudo, marcador derecho. Tic en el centro: en la zona. Tic a la izquierda: demasiado bajo, mantén. Tic a la derecha: demasiado alto, suelta. Más rápido cuanto más lejos."));
             }
             _wasActive = active;
             Input.VirtualPad.AnalogTriggers = active;
@@ -92,7 +92,9 @@ namespace UndisputedAccess.Fight
             float off = Mathf.Clamp01((Mathf.Abs(d) - 1f) / 3f);
             next = now + (on ? 0.25f : Mathf.Lerp(0.12f, 0.05f, off));
             float pan = Mathf.Clamp(d / 4f, -1f, 1f);
-            AudioEngine.Play(on ? (right ? RightOn : LeftOn) : (right ? RightTone : LeftTone), 1f, pan);
+            string cue = "getup_" + (right ? "right" : "left") + (on ? "_on" : "");
+            if (Cues.Has(cue)) Cues.Play(cue, pan, 1f);
+            else AudioEngine.Play(on ? (right ? RightOn : LeftOn) : (right ? RightTone : LeftTone), 1f, pan);
             return where;
         }
 

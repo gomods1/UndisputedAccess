@@ -15,7 +15,7 @@ namespace UndisputedAccess.Fight
     /// and the scorecard. The game's referee keeps one PenaltyTracker per boxer (FightManager.penaltyManager):
     /// warnings and point deductions for illegal blows (headbutt, low blow), for clinching too much, and
     /// for taking a knee too often, plus the fouls it failed to see. Those counters are polled; every change
-    /// is a cue and a sentence. Also: the clinch time limit as rising ticks, the take-a-knee limit for the
+    /// is a cue and a sentence. Also: the clinch time limit as clock ticks, the take-a-knee limit for the
     /// foul guard, and the speech for presses the foul guard held back.
     /// </summary>
     internal static class Fouls

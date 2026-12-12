@@ -60,6 +60,9 @@ namespace UndisputedAccess.UI
         /// <summary>True while a fight is live: the menu reader only watches pause and result menus then.</summary>
         internal static bool Quiet;
 
+        private static readonly HashSet<string> LastSetNoDigits = new HashSet<string>();
+        private static string NoDigits(string l) => System.Text.RegularExpressions.Regex.Replace(UiText.Words(l), @"[0-9.,%]+", "#");
+
         internal static bool Alive(UnityEngine.Object o)
         {
             try { return o != null && !o.WasCollected && o.Pointer != IntPtr.Zero; }
@@ -185,12 +188,14 @@ namespace UndisputedAccess.UI
                     if (!first && !Quiet)
                     {
                         // Lines that came back (rotating tips) are not repeated within three minutes.
-                        var added = lines.Where(l => !Buffers.LastSet.Contains(l) && !LastSetWords.Contains(UiText.Words(l)) && !RecentlySpoken(l, now)).Take(4).ToList();
+                        // Lines whose only change is a number (a tutorial tip's live percentage) are not read again.
+                        var added = lines.Where(l => !Buffers.LastSet.Contains(l) && !LastSetWords.Contains(UiText.Words(l)) && !LastSetNoDigits.Contains(NoDigits(l)) && !RecentlySpoken(l, now)).Take(4).ToList();
                         if (added.Count > 0) Announce(string.Join(". ", added.Select(a => Shorten(a))));
                     }
                     Buffers.LastSet.Clear();
                     LastSetWords.Clear();
-                    foreach (var l in lines) { Buffers.LastSet.Add(l); LastSetWords.Add(UiText.Words(l)); }
+                    LastSetNoDigits.Clear();
+                    foreach (var l in lines) { Buffers.LastSet.Add(l); LastSetWords.Add(UiText.Words(l)); LastSetNoDigits.Add(NoDigits(l)); }
                 }
             }
         }
@@ -328,6 +333,8 @@ namespace UndisputedAccess.UI
         {
             var list = ScreenHandlers.ScreenLines(menu, menu.GetIl2CppType().Name) ??
                        UiText.Collect(menu.gameObject, t => UiText.Path(t).Contains("/TutorialTasks/"), splitLines: true).Select(l => l.Text).ToList();
+            // The tutorial's dialogue and tips, told the mod's way.
+            list = Fight.TutorialScript.Apply(list);
             string prompts = MenuPrompts(menu);
             if (prompts.Length > 0) list.Add(prompts);
             return list;
@@ -433,7 +440,7 @@ namespace UndisputedAccess.UI
         /// <summary>Very long texts (documents) speak their start; the full text is in the Screen buffer.</summary>
         internal static string Shorten(string text, int max = 300)
         {
-            if (text.Length <= max) return text;
+            if (text.Length <= max || Fight.TutorialScript.IsMine(text)) return text;
             int cut = text.LastIndexOf(' ', max);
             if (cut < 100) cut = max;
             return text.Substring(0, cut) + "... " + Loc.L("Control down arrow reads the rest.", "Control flecha abajo lee el resto.");

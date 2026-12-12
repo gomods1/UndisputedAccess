@@ -24,6 +24,7 @@ namespace UndisputedAccess.Input
         {
             // The mod settings own the keys while open (and until the closing key is let go).
             if (ModMenu.Update()) { VirtualPad.ChordPressed = 0; return; }
+            if (SoundGuide.Update()) { VirtualPad.ChordPressed = 0; return; }
             if (!Keys.GameHasFocus()) return;
 
             // Gamepad chords: View + d-pad (the emulator takes the d-pad from the game while View is held).
@@ -85,7 +86,7 @@ namespace UndisputedAccess.Input
                 return;
             }
             if (Keys.Pressed(Keys.VK_F1 + 8)) { FightReader.SpeakControls(); return; }
-            if (Keys.Pressed(Keys.VK_F1 + 10)) { Audio.Glossary.Step(shift ? -1 : 1); return; }
+            if (Keys.Pressed(Keys.VK_F1 + 10)) { if (shift) SoundGuide.PlayLessons(null); else SoundGuide.OpenGlossary(); return; }
             if (Keys.Pressed(Keys.VK_F1 + 9)) { SetPad(!Config.PadEnabled, true); return; }
 
             if (ctrl)

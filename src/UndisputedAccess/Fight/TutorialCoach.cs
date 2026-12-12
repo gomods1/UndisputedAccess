@@ -17,7 +17,10 @@ namespace UndisputedAccess.Fight
     ///   also teaches the cue vocabulary; then it is said once with the keys;
     /// - every correct punch of a combo ticks, a broken combo buzzes, every completed repetition chimes one
     ///   step higher, the finished drill plays a flourish;
-    /// - F4 (or F3) in the tutorial repeats the drill, progress and combo demonstration.
+    /// - F4 (or F3) in the tutorial repeats the drill, progress and combo demonstration;
+    /// - the mod's sound lessons (UI.SoundGuide) play before the drills they belong to, while the coach's dialogue
+    ///   waits: how the sounds work and your punches before the first drill, punches coming at you and defence before
+    ///   the first blocking drill, the ring and the opponent before pressure drills, and so on; each once per session.
     /// </summary>
     internal static class TutorialCoach
     {
@@ -28,13 +31,12 @@ namespace UndisputedAccess.Fight
         private static float _nextReady;
         private static readonly List<(float at, string cue, float pan)> Scheduled = new List<(float, string, float)>();
 
-        private static readonly float[] CorrectTick = Synth.Tone(1900, 1900, 30, Synth.Wave.Sine, 1, 15, 0.35f);
-        private static readonly float[] Buzz = Synth.Tone(160, 140, 180, Synth.Wave.Square, 4, 60, 0.3f);
-        private static readonly float[] Flourish = Synth.Concat(
-            Synth.Tone(784, 784, 90, Synth.Wave.Sine, 3, 30, 0.4f), Synth.Tone(988, 988, 90, Synth.Wave.Sine, 3, 30, 0.4f),
-            Synth.Tone(1175, 1175, 90, Synth.Wave.Sine, 3, 30, 0.4f), Synth.Tone(1568, 1568, 220, Synth.Wave.Sine, 3, 120, 0.4f));
 
         internal static bool Active => _tc != null && UI.MenuReader.Alive(_tc) && CurrentStage() != null;
+        /// <summary>The tutorial is running (its welcome included, before the first drill).</summary>
+        internal static bool Present => _tc != null && UI.MenuReader.Alive(_tc);
+        /// <summary>A coach's dialogue box is up (the drill waits for A): the locator stays quiet.</summary>
+        internal static bool DialogueUp { get; private set; }
 
         internal static void Update()
         {
@@ -51,11 +53,7 @@ namespace UndisputedAccess.Fight
             catch (Exception ex) { Log.Debug("Tutorial coach failed: " + ex.Message); }
         }
 
-        private static void Snd(float[] s, string name)
-        {
-            AudioEngine.Play(s);
-            if (Config.Debug) Log.Cue("tutorial " + name);
-        }
+        private static void Snd(string cue) => Cues.Play(cue, 0f, 0.9f);
 
         private static TutorialStage CurrentStage()
         {
@@ -74,11 +72,19 @@ namespace UndisputedAccess.Fight
 
             PunchTimer(now);
             DialogueTips();
+            Lessons(now);
 
             var stage = CurrentStage();
             if (stage == null) return;
             if (stage.Pointer != _stage)
             {
+                // The drill counter hides the moment the drill is done: one short of the target counts as done.
+                if (_stage != IntPtr.Zero && _required > 0 && _landed >= _required - 1 && _landed < _required)
+                {
+                    Snd("flourish");
+                    Speech.Fight(Loc.L("Drill complete", "Ejercicio completado"), "tutorial", 1, 3f, true);
+                }
+                _required = 0;
                 _stage = stage.Pointer;
                 _landed = -1;
                 _nextIdx = -1;
@@ -96,13 +102,13 @@ namespace UndisputedAccess.Fight
                 {
                     if (landed >= required)
                     {
-                        Snd(Flourish, "flourish");
+                        Snd("flourish");
                         Speech.Fight(Loc.L("Drill complete", "Ejercicio completado"), "tutorial", 1, 3f, true);
                     }
                     else
                     {
                         float frac = (float)landed / required;
-                        Snd(Synth.Tone(600 * Mathf.Pow(2, frac), 600 * Mathf.Pow(2, frac), 120, Synth.Wave.Sine, 3, 60, 0.4f), "progress " + landed + "/" + required);
+                        Snd("progress" + Mathf.Clamp((int)(frac * 8), 0, 7));
                         if (Config.FightVerbosity >= 3) Speech.Fight(landed + Loc.L(" of ", " de ") + required, "tutorial", 3, 1.5f);
                     }
                     _nextIdx = 0;
@@ -124,8 +130,8 @@ namespace UndisputedAccess.Fight
             catch { }
             if (_nextIdx >= 0 && idx != _nextIdx && ComboLength(combo) > 1)
             {
-                if (idx > _nextIdx) Snd(CorrectTick, "combo_tick");
-                else if (idx == 0 && _landed == _lastLandedAtTick) Snd(Buzz, "combo_break");
+                if (idx > _nextIdx) Snd("combo_tick");
+                else if (idx == 0 && _landed == _lastLandedAtTick) Snd("combo_break");
             }
             _nextIdx = idx;
             _lastLandedAtTick = _landed;
@@ -136,12 +142,6 @@ namespace UndisputedAccess.Fight
         private static Il2CppSCI.Undisputed.UI.Tutorial.UITutorialPunchTimer _timer;
         private static float _nextTimerFind;
         private static int _lastWhole = -1;
-        private static readonly float[][] Countdown =
-        {
-            Synth.Tone(1760, 1760, 40, Synth.Wave.Sine, 2, 20, 0.35f),
-            Synth.Tone(1320, 1320, 40, Synth.Wave.Sine, 2, 20, 0.3f),
-            Synth.Tone(990, 990, 40, Synth.Wave.Sine, 2, 20, 0.25f),
-        };
 
         /// <summary>
         /// The drill's countdown to the opponent's next punch ("2.0" over their head): soft ticks at 3, 2 and 1
@@ -165,7 +165,7 @@ namespace UndisputedAccess.Fight
                 int whole = Mathf.CeilToInt(left);
                 if (whole != _lastWhole && whole >= 1 && whole <= 3)
                 {
-                    Snd(Countdown[whole - 1], "countdown " + whole);
+                    Snd("countdown" + whole);
                 }
                 _lastWhole = whole;
             }
@@ -194,8 +194,9 @@ namespace UndisputedAccess.Fight
 
         private static void OnStage(TutorialStage stage, float now)
         {
-            Log.Event("Tutorial stage: " + stage.stageName + " / " + stage.progressTextKey);
+            Log.Event("Tutorial stage: " + stage.stageName + " / " + stage.progressTextKey + " (" + StageKind(stage) + ")");
             _pendingAnnounce = true;
+            DueFor(stage);
             // Drills about fouls, clinches or taking a knee get the mod's tip once the coach has spoken.
             try
             {
@@ -209,7 +210,90 @@ namespace UndisputedAccess.Fight
 
         private const int TopicFouls = 1, TopicClinch = 2, TopicKnee = 4;
         private static int _topics, _tipped;
-        private static bool _dialogueWas, _introTipDone;
+        private static bool _dialogueWas;
+
+        // ---------------------------------------------------------------- sound lessons
+
+        private static readonly List<string> DueLessons = new List<string>();
+        private static readonly HashSet<string> Taught = new HashSet<string>();
+        private static string _dlgText = "";
+        private static float _dlgSince;
+        private static bool _dlgRead;
+
+        private static void Due(string id)
+        {
+            if (!Taught.Contains(id) && !DueLessons.Contains(id)) DueLessons.Add(id);
+        }
+
+        private static string StageKind(TutorialStage st)
+        {
+            if (st.TryCast<TutorialBlockComboStage>() != null || st.TryCast<TutorialBlockFreeComboStage>() != null) return "block";
+            if (st.TryCast<TutorialComboStage>() != null || st.TryCast<TutorialFreeComboStage>() != null) return "punch";
+            if (st.TryCast<TutorialPressureStage>() != null) return "pressure";
+            if (st.TryCast<TutorialAdrenalineStage>() != null) return "adrenaline";
+            if (st.TryCast<TutorialKOMinigameStage>() != null) return "getup";
+            if (st.TryCast<TutorialKnockoutStage>() != null) return "knockout";
+            return "other";
+        }
+
+        /// <summary>The sound lessons a drill needs before it starts.</summary>
+        private static void DueFor(TutorialStage st)
+        {
+            string kind;
+            try { kind = StageKind(st); } catch { return; }
+            Due("intro");
+            switch (kind)
+            {
+                case "punch": Due("attack"); break;
+                case "block": Due("incoming"); Due("defence"); break;
+                case "pressure": Due("ring"); Due("reading"); break;
+                case "adrenaline": Due("condition"); break;
+                case "knockout": Due("reading"); Due("rounds"); break;
+                case "getup": Due("getup"); break;
+            }
+        }
+
+        /// <summary>
+        /// Plays the due lessons. On a coach's dialogue they are queued after the coach's words (no interruption) and the
+        /// dialogue waits, since the game gets a neutral controller meanwhile.
+        /// </summary>
+        private static bool StartLessons(bool onDialogue)
+        {
+            if (DueLessons.Count == 0 || UI.SoundGuide.Open) return false;
+            var ids = new List<string>(DueLessons);
+            DueLessons.Clear();
+            foreach (var id in ids) Taught.Add(id);
+            Log.Event("Tutorial sound lessons: " + string.Join(", ", ids));
+            UI.SoundGuide.PlayLessons(ids, onDialogue ? Loc.L("End of the sound lesson.", "Fin de la lección de sonidos.")
+                                                      : Loc.L("End of the sound lesson. Back to the drill.", "Fin de la lección de sonidos. Volvemos al ejercicio."),
+                                      () =>
+                                      {
+                                          _pendingAnnounce = true;
+                                          // Ended or stopped on the coach's box: it still waits for A.
+                                          if (DialogueVisible()) Speech.Say(Loc.L("Enter, or A, continues.", "Intro, o A, continúa."));
+                                      }, interruptFirst: false);
+            return true;
+        }
+
+        /// <summary>Starts the due lessons once a coach's dialogue has been up, unchanged, for a moment (typed out and read).</summary>
+        private static void Lessons(float now)
+        {
+            if (DueLessons.Count == 0 || UI.SoundGuide.Open) return;
+            string text = DialogueText();
+            if (text != _dlgText) { _dlgText = text; _dlgSince = now; _dlgRead = false; return; }
+            if (text.Length == 0) return;
+            // The text is set before its typewriter runs: wait until the menu reader has sent the coach's words.
+            if (!_dlgRead)
+            {
+                // The mod's words replace the coach's (TutorialScript): wait for those.
+                string clean = TutorialScript.RewriteRaw(text) ?? System.Text.RegularExpressions.Regex.Replace(Speech.Clean(text), @"<[^>]*>", "");
+                string frag = clean.Length > 24 ? clean.Substring(0, 24) : clean;
+                if (Speech.SentRecently(frag, 60f)) { _dlgRead = true; _dlgSince = now; }
+                else if (now - _dlgSince > 20f) { _dlgRead = true; _dlgSince = now; } // never read: go on anyway
+                return;
+            }
+            if (now - _dlgSince > 0.3f) StartLessons(true);
+        }
 
         // Words for the topics in the game's languages (dialogue text) and in its string keys (LOW_BLOW, CLINCH...).
         private static readonly System.Text.RegularExpressions.Regex FoulWords = new System.Text.RegularExpressions.Regex(
@@ -251,7 +335,15 @@ namespace UndisputedAccess.Fight
         private static void DialogueTips()
         {
             string text = DialogueText();
-            if (text.Length > 0) { _dialogueWas = true; _topics |= Topics(text); return; }
+            DialogueUp = text.Length > 0;
+            if (text.Length > 0)
+            {
+                _dialogueWas = true;
+                _topics |= Topics(text);
+                if ((_topics & TopicFouls) != 0) Due("fouls");
+                if ((_topics & TopicClinch) != 0) Due("rounds");
+                return;
+            }
             if (!_dialogueWas) return;
             _dialogueWas = false;
             SpeakTips();
@@ -264,10 +356,9 @@ namespace UndisputedAccess.Fight
             _topics = 0;
             if (todo == 0) return;
             _tipped |= todo;
-            if ((todo & TopicFouls) != 0) Say(FoulTip());
-            if ((todo & TopicClinch) != 0)
-                Say(Loc.L("Mod tip: holding too long draws a referee warning. In a clinch, rising ticks count down the time the referee allows; let go before the highest one.",
-                          "Consejo del mod: agarrar demasiado tiempo trae un aviso del árbitro. En un clinch, tics cada vez más agudos marcan el tiempo que permite el árbitro; suelta antes del más agudo."));
+            // Fouls and clinches are taught by their sound lessons.
+            if ((todo & TopicFouls) != 0) Due("fouls");
+            if ((todo & TopicClinch) != 0) Due("rounds");
             if ((todo & TopicKnee) != 0)
                 Say(Loc.L("Mod tip: taking a knee too often costs points. Once you are at the limit, the mod holds the next knee back until you press again quickly.",
                           "Consejo del mod: hincar la rodilla demasiado cuesta puntos. Cuando estás en el límite, el mod retiene la siguiente hasta que pulses otra vez rápido."));
@@ -334,9 +425,11 @@ namespace UndisputedAccess.Fight
         /// <summary>Announces the drill once the dialogue is gone and the task line is up (or changed).</summary>
         private static void AnnounceWhenReady(float now)
         {
-            if (DialogueVisible()) return;
+            if (DialogueVisible() || UI.SoundGuide.Open) return;
             string task = TaskText();
             if (task.Length == 0) { _taskSeenAt = -1; return; }
+            // A drill with no dialogue before it: its lessons play first, then the drill is announced.
+            if (StartLessons(false)) return;
             if (_taskSeenAt < 0) _taskSeenAt = now;
             // Prefer the button version of the alternating icon (keys are easier than stick flicks), for up to 2 s.
             if (task.Contains("stick") && !task.Contains("(U)") && !task.Contains("(I)") && !task.Contains("(J)") && !task.Contains("(K)") && now - _taskSeenAt < 4f) return;
@@ -353,15 +446,6 @@ namespace UndisputedAccess.Fight
             if (free != null)
                 text += ". " + Loc.L("Any combination of ", "Cualquier combinación de ") + free.numberOfPunches + Loc.L(" punches that land in a row.", " golpes que conecten seguidos.");
             SpeakTips();
-            if (!_introTipDone && (_tipped & TopicFouls) == 0)
-            {
-                // Once per game session, before the first drill: the referee and the mod's foul help.
-                _introTipDone = true;
-                _tipped |= TopicFouls;
-                string tip = FoulTip();
-                Say(tip);
-                now += tip.Length * 0.055f;
-            }
             Buffers.FightLog.Add(text);
             Speech.Say(text);
             if (combo != null) ScheduleDemo(combo, now + 0.4f + text.Length * 0.055f);

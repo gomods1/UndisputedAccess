@@ -49,7 +49,7 @@ namespace UndisputedAccess.Audio
         private sealed class Voice
         {
             public float[] Samples;
-            public int Pos;
+            public int Pos, Delay;
             public float Gain, Pan;
         }
 
@@ -76,11 +76,15 @@ namespace UndisputedAccess.Audio
             try { _thread?.Join(500); } catch { }
         }
 
-        /// <summary>Queue a sound. pan -1 left .. +1 right; gain 0..1 (times the cue volume setting).</summary>
-        internal static void Play(float[] samples, float gain = 1f, float pan = 0f)
+        /// <summary>Queue a sound. pan -1 left .. +1 right; gain 0..1 (times the cue volume setting); delay in seconds.</summary>
+        internal static void Play(float[] samples, float gain = 1f, float pan = 0f, float delay = 0f)
         {
             if (!_run || samples == null || !Config.Cues) return;
-            Incoming.Enqueue(new Voice { Samples = samples, Gain = gain * Config.CueVolume, Pan = Math.Max(-1f, Math.Min(1f, pan)) });
+            Incoming.Enqueue(new Voice
+            {
+                Samples = samples, Gain = gain * Config.CueVolume, Pan = Math.Max(-1f, Math.Min(1f, pan)),
+                Delay = delay > 0 ? (int)(delay * Rate) : 0,
+            });
         }
 
         private static void Loop()
@@ -145,34 +149,38 @@ namespace UndisputedAccess.Audio
         private static void Fill(float[] mix, short[] pcm, IntPtr dest)
         {
             Array.Clear(mix, 0, mix.Length);
-            while (Incoming.TryDequeue(out var v)) { if (Active.Count < 16) Active.Add(v); }
+            while (Incoming.TryDequeue(out var v)) { if (Active.Count < 24) Active.Add(v); }
             for (int vi = Active.Count - 1; vi >= 0; vi--)
             {
                 var v = Active[vi];
+                if (v.Delay >= BufferFrames) { v.Delay -= BufferFrames; continue; }
+                int start = v.Delay;
+                v.Delay = 0;
                 // Equal-power pan.
                 float angle = (v.Pan + 1f) * 0.25f * (float)Math.PI;
                 float gl = (float)Math.Cos(angle) * v.Gain, gr = (float)Math.Sin(angle) * v.Gain;
-                int n = Math.Min(BufferFrames, v.Samples.Length - v.Pos);
+                int n = Math.Min(BufferFrames - start, v.Samples.Length - v.Pos);
                 for (int i = 0; i < n; i++)
                 {
                     float s = v.Samples[v.Pos + i];
-                    mix[i * 2] += s * gl;
-                    mix[i * 2 + 1] += s * gr;
+                    mix[(start + i) * 2] += s * gl;
+                    mix[(start + i) * 2 + 1] += s * gr;
                 }
                 v.Pos += n;
                 if (v.Pos >= v.Samples.Length) Active.RemoveAt(vi);
             }
             for (int i = 0; i < mix.Length; i++)
             {
-                float s = mix[i];
-                if (s > 1f) s = 1f; else if (s < -1f) s = -1f;
+                // Soft knee above 0.7: several cues at once bend instead of clipping.
+                float s = mix[i], a = Math.Abs(s);
+                if (a > 0.7f) s = Math.Sign(s) * (0.7f + 0.3f * (float)Math.Tanh((a - 0.7f) / 0.3f));
                 pcm[i] = (short)(s * 32000);
             }
             Marshal.Copy(pcm, 0, dest, pcm.Length);
         }
     }
 
-    /// <summary>Procedural cue synthesis (template 14.3): no sound files ship with the mod.</summary>
+    /// <summary>Procedural synthesis, kept for fallbacks (the cues themselves are WAV files, see <see cref="Cues"/>).</summary>
     internal static class Synth
     {
         internal enum Wave { Sine, Triangle, Square, Noise }

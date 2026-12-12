@@ -51,7 +51,7 @@ namespace UndisputedAccess.UI
                 if (t == null) continue;
                 IntPtr key = t.Pointer;
                 bool vis = UiText.Visible(t);
-                string text = vis ? Speech.Clean(t.text) : "";
+                string text = vis ? Speech.Clean(Fight.TutorialScript.RewriteRaw(t.text) ?? t.text) : "";
                 if (text.Length == 0) vis = false;
                 if (!Texts.TryGetValue(key, out var s))
                 {
@@ -124,7 +124,11 @@ namespace UndisputedAccess.UI
             bool lastWord = false;
             foreach (var p in sorted)
             {
-                string line = Spoken(WithValue(p.t, p.text));
+                // The mod's tutorial lines are read as written (a tip's countdown value is not added).
+                string line = Fight.TutorialScript.IsMine(p.text) ? p.text : Spoken(WithValue(p.t, p.text));
+                // The tutorial's tips, told the mod's way ("" drops a line).
+                string mine = Fight.TutorialScript.Rewrite(line);
+                if (mine != null) { if (mine.Length == 0) continue; line = mine; }
                 bool word = line.IndexOf(' ') < 0 && line.Length > 1 && char.IsUpper(line[0]) && line.Skip(1).Any(char.IsLower);
                 if (word && lastWord && ordered.Count > 0 && p.t.parent == lastParent && p.t.name.IndexOf("name", StringComparison.OrdinalIgnoreCase) >= 0) ordered[ordered.Count - 1] += " " + line;
                 else ordered.Add(line);

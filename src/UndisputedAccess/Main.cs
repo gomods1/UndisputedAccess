@@ -5,7 +5,7 @@ using UndisputedAccess.Input;
 using UndisputedAccess.UI;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(UndisputedAccess.Main), "Undisputed Access", "0.1.0", "Undisputed Access")]
+[assembly: MelonInfo(typeof(UndisputedAccess.Main), "Undisputed Access", "0.2.0", "Undisputed Access")]
 [assembly: MelonGame("Steel City Interactive", "Undisputed")]
 
 namespace UndisputedAccess
@@ -62,7 +62,7 @@ namespace UndisputedAccess
                 Fight.Recovery.Update();
                 MenuReader.Update();
                 OverlayReader.Update();
-                Audio.Glossary.Update();
+                SoundGuide.Tick();
                 Speech.Pump();
             }
             catch (Exception ex)

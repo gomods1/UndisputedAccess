@@ -1,0 +1,4466 @@
+{
+ "out_dir": ".",
+ "sounds": [
+  {
+   "out": "land_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "noise",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.06,
+        "attack": 0.001,
+        "color": "white"
+       },
+       "fx": [
+        {
+         "type": "bandpass",
+         "center": 2700,
+         "q": 2.2
+        }
+       ]
+      },
+      {
+       "type": "sfx",
+       "kind": "click",
+       "at": 0.0,
+       "gain": 0.4,
+       "params": {
+        "tone": 2700
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 6000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -2.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "taken_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zap",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.13,
+      "freq": 210
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 2100,
+       "q": 1.2
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "land_face.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "noise",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.06,
+        "attack": 0.001,
+        "color": "white"
+       },
+       "fx": [
+        {
+         "type": "bandpass",
+         "center": 2100,
+         "q": 2.2
+        }
+       ]
+      },
+      {
+       "type": "sfx",
+       "kind": "click",
+       "at": 0.0,
+       "gain": 0.4,
+       "params": {
+        "tone": 2100
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 6000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -2.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "taken_face.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zap",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.13,
+      "freq": 175
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1650,
+       "q": 1.2
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "land_chest.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "noise",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.06,
+        "attack": 0.001,
+        "color": "white"
+       },
+       "fx": [
+        {
+         "type": "bandpass",
+         "center": 1650,
+         "q": 2.2
+        }
+       ]
+      },
+      {
+       "type": "sfx",
+       "kind": "click",
+       "at": 0.0,
+       "gain": 0.4,
+       "params": {
+        "tone": 1650
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 6000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -2.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "taken_chest.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zap",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.13,
+      "freq": 145
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1300,
+       "q": 1.2
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "land_ribs.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "noise",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.06,
+        "attack": 0.001,
+        "color": "white"
+       },
+       "fx": [
+        {
+         "type": "bandpass",
+         "center": 1280,
+         "q": 2.2
+        }
+       ]
+      },
+      {
+       "type": "sfx",
+       "kind": "click",
+       "at": 0.0,
+       "gain": 0.4,
+       "params": {
+        "tone": 1280
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 6000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -2.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "taken_ribs.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zap",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.13,
+      "freq": 120
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1020,
+       "q": 1.2
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "land_stomach.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "noise",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.06,
+        "attack": 0.001,
+        "color": "white"
+       },
+       "fx": [
+        {
+         "type": "bandpass",
+         "center": 980,
+         "q": 2.2
+        }
+       ]
+      },
+      {
+       "type": "sfx",
+       "kind": "click",
+       "at": 0.0,
+       "gain": 0.4,
+       "params": {
+        "tone": 980
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 6000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -2.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "taken_stomach.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zap",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.13,
+      "freq": 95
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 780,
+       "q": 1.2
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "blocked_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "noise",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.06,
+        "attack": 0.001,
+        "color": "white"
+       },
+       "fx": [
+        {
+         "type": "bandpass",
+         "center": 2700,
+         "q": 2.2
+        }
+       ]
+      },
+      {
+       "type": "sfx",
+       "kind": "click",
+       "at": 0.0,
+       "gain": 0.4,
+       "params": {
+        "tone": 2700
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 1400
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -1.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "you_blocked_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "sword",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "action": "clash"
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.15
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.14
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -8.0,
+   "max_loudness": -3.0,
+   "duration": 0.24
+  },
+  {
+   "out": "blocked_body.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "noise",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.06,
+        "attack": 0.001,
+        "color": "white"
+       },
+       "fx": [
+        {
+         "type": "bandpass",
+         "center": 1280,
+         "q": 2.2
+        }
+       ]
+      },
+      {
+       "type": "sfx",
+       "kind": "click",
+       "at": 0.0,
+       "gain": 0.4,
+       "params": {
+        "tone": 1280
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 1400
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -1.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "you_blocked_body.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "sword",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "action": "clash"
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 0.8
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.14
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -8.0,
+   "max_loudness": -3.0,
+   "duration": 0.24
+  },
+  {
+   "out": "punch_jab_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.07,
+      "low": 1800,
+      "high": 2700,
+      "direction": "up"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 1100,
+      "end": 1150,
+      "dur": 0.07,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "punch_jab_head_power.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.12000000000000001,
+      "low": 1800,
+      "high": 2700,
+      "direction": "up"
+     },
+     "fx": [
+      {
+       "type": "distortion",
+       "drive": 3.0,
+       "mix": 0.45,
+       "tone": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 1100,
+      "end": 1150,
+      "dur": 0.07,
+      "wave": "sine"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "dur": 0.13,
+      "low": 80,
+      "high": 320,
+      "direction": "up"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.16
+  },
+  {
+   "out": "punch_jab_body.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.07,
+      "low": 380,
+      "high": 760,
+      "direction": "up"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 480,
+      "end": 500,
+      "dur": 0.07,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "punch_jab_body_power.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.12000000000000001,
+      "low": 380,
+      "high": 760,
+      "direction": "up"
+     },
+     "fx": [
+      {
+       "type": "distortion",
+       "drive": 3.0,
+       "mix": 0.45,
+       "tone": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 480,
+      "end": 500,
+      "dur": 0.07,
+      "wave": "sine"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "dur": 0.13,
+      "low": 80,
+      "high": 320,
+      "direction": "up"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.16
+  },
+  {
+   "out": "punch_hook_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.12,
+      "low": 900,
+      "high": 3000,
+      "direction": "down"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_down",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 1400,
+      "end": 820,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "punch_hook_head_power.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.16999999999999998,
+      "low": 900,
+      "high": 3000,
+      "direction": "down"
+     },
+     "fx": [
+      {
+       "type": "distortion",
+       "drive": 3.0,
+       "mix": 0.45,
+       "tone": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_down",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 1400,
+      "end": 820,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "dur": 0.18,
+      "low": 80,
+      "high": 320,
+      "direction": "down"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.21
+  },
+  {
+   "out": "punch_hook_body.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.12,
+      "low": 240,
+      "high": 1200,
+      "direction": "down"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_down",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 650,
+      "end": 380,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "punch_hook_body_power.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.16999999999999998,
+      "low": 240,
+      "high": 1200,
+      "direction": "down"
+     },
+     "fx": [
+      {
+       "type": "distortion",
+       "drive": 3.0,
+       "mix": 0.45,
+       "tone": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_down",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 650,
+      "end": 380,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "dur": 0.18,
+      "low": 80,
+      "high": 320,
+      "direction": "down"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.21
+  },
+  {
+   "out": "punch_uppercut_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.12,
+      "low": 900,
+      "high": 3000,
+      "direction": "up"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 780,
+      "end": 1300,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "punch_uppercut_head_power.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.16999999999999998,
+      "low": 900,
+      "high": 3000,
+      "direction": "up"
+     },
+     "fx": [
+      {
+       "type": "distortion",
+       "drive": 3.0,
+       "mix": 0.45,
+       "tone": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 780,
+      "end": 1300,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "dur": 0.18,
+      "low": 80,
+      "high": 320,
+      "direction": "up"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.21
+  },
+  {
+   "out": "punch_uppercut_body.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.12,
+      "low": 240,
+      "high": 1200,
+      "direction": "up"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 380,
+      "end": 650,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "punch_uppercut_body_power.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.8,
+     "params": {
+      "dur": 0.16999999999999998,
+      "low": 240,
+      "high": 1200,
+      "direction": "up"
+     },
+     "fx": [
+      {
+       "type": "distortion",
+       "drive": 3.0,
+       "mix": 0.45,
+       "tone": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.22,
+     "params": {
+      "start": 380,
+      "end": 650,
+      "dur": 0.12,
+      "wave": "sine"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "dur": 0.18,
+      "low": 80,
+      "high": 320,
+      "direction": "up"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.025
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.21
+  },
+  {
+   "out": "you_dodged.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.2,
+      "low": 500,
+      "high": 2400,
+      "direction": "down"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.06
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.22
+  },
+  {
+   "out": "whiff.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "swoosh",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.14
+     },
+     "fx": [
+      {
+       "type": "highpass",
+       "cutoff": 1200
+      },
+      {
+       "type": "lowpass",
+       "cutoff": 5000
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -12.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "opp_dodge.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.12,
+      "low": 800,
+      "high": 2400,
+      "direction": "up"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -7.0,
+   "max_loudness": -3.0,
+   "duration": 0.13
+  },
+  {
+   "out": "feint.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "swoosh",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.08
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 3500
+    },
+    {
+     "type": "fade",
+     "out": 0.015
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "counter_mine.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "chirp",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "start": 700,
+      "end": 2300,
+      "dur": 0.09,
+      "wave": "square"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 3500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -12.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "counter_theirs.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "chirp",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "start": 1900,
+      "end": 450,
+      "dur": 0.11,
+      "wave": "square"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 3000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -12.0,
+   "max_loudness": -3.0,
+   "duration": 0.12
+  },
+  {
+   "out": "big_hit.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "explosion",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.45,
+      "boom": 0.8
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "glitch",
+     "at": 0.0,
+     "gain": 0.35,
+     "params": {
+      "dur": 0.1
+     },
+     "fx": [
+      {
+       "type": "lowpass",
+       "cutoff": 3000
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.18
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.45
+  },
+  {
+   "out": "range_in.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "switch",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "state": "on"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "range_out.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "switch",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "state": "off"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 3500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "locator0.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 923,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 923
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator1.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 981,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 981
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator2.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1042,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1042
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator3.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1108,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1108
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator4.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1177,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1177
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator5.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1250,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1250
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator6.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1329,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1329
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator7.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1412,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1412
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator8.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1500,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1500
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator9.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1594,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1594
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator10.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1693,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1693
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator11.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1799,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1799
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator12.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1912,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 1912
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator13.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 2031,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 2031
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator14.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 2158,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 2158
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator15.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 2293,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 2293
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "locator16.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.03,
+      "attack": 0.001,
+      "color": "white"
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 2437,
+       "q": 4.0
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.5,
+     "params": {
+      "tone": 2437
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "rope.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "knock",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "count": 2,
+      "surface": "wood",
+      "force": 0.7
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.08
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -1.0,
+   "max_loudness": -3.0,
+   "duration": 0.32
+  },
+  {
+   "out": "corner.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "knock",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "count": 3,
+      "surface": "wood",
+      "force": 0.7
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.08
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -1.0,
+   "max_loudness": -3.0,
+   "duration": 0.45
+  },
+  {
+   "out": "opp_rope.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "knock",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "count": 2,
+        "surface": "wood",
+        "force": 0.5
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.06
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -7.0,
+   "max_loudness": -3.0,
+   "duration": 0.22
+  },
+  {
+   "out": "opp_corner.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "knock",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "count": 3,
+        "surface": "wood",
+        "force": 0.5
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.06
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -7.0,
+   "max_loudness": -3.0,
+   "duration": 0.3
+  },
+  {
+   "out": "stamina_low.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.65,
+      "low": 180,
+      "high": 2000,
+      "direction": "down"
+     },
+     "fx": [
+      {
+       "type": "tremolo",
+       "rate": 13.0,
+       "depth": 0.8
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.15
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.66
+  },
+  {
+   "out": "opp_gassed.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "whoosh",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.6,
+        "low": 180,
+        "high": 2000,
+        "direction": "down"
+       },
+       "fx": [
+        {
+         "type": "tremolo",
+         "rate": 13.0,
+         "depth": 0.8
+        }
+       ]
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.45
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.1
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.42
+  },
+  {
+   "out": "health_low.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "fire",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.75,
+      "crackle": 1.0
+     },
+     "fx": [
+      {
+       "type": "highpass",
+       "cutoff": 500
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.2
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.75
+  },
+  {
+   "out": "guard_broken.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "glass_break",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "size": 0.3
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.15
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -8.0,
+   "max_loudness": -3.0,
+   "duration": 0.55
+  },
+  {
+   "out": "self_hurt.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zap",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.55,
+      "freq": 65
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 900,
+       "q": 1.2
+      },
+      {
+       "type": "vibrato",
+       "rate": 6.0,
+       "depth": 0.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 3500
+    },
+    {
+     "type": "fade",
+     "out": 0.2
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.56
+  },
+  {
+   "out": "opp_hurt.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "charge",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.45
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.1
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.45
+  },
+  {
+   "out": "opp_health_low.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "charge",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.9
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.15
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.9
+  },
+  {
+   "out": "knockdown.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.75,
+      "low": 120,
+      "high": 3000,
+      "direction": "down"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_down",
+     "at": 0.0,
+     "gain": 0.35,
+     "params": {
+      "start": 900,
+      "end": 110,
+      "dur": 0.75,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.2
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.8
+  },
+  {
+   "out": "getup.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "whoosh",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.45,
+      "low": 250,
+      "high": 2200,
+      "direction": "up"
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "sweep_up",
+     "at": 0.0,
+     "gain": 0.25,
+     "params": {
+      "start": 180,
+      "end": 900,
+      "dur": 0.45,
+      "wave": "sine"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.08
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -7.0,
+   "max_loudness": -3.0,
+   "duration": 0.47
+  },
+  {
+   "out": "clinch.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zipper",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "direction": "up",
+      "dur": 0.35
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.06
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.38
+  },
+  {
+   "out": "clinch_break.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "zipper",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "direction": "down",
+      "dur": 0.22
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -8.0,
+   "max_loudness": -3.0,
+   "duration": 0.25
+  },
+  {
+   "out": "opp_guard_high.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "keyboard",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "key": "normal"
+       }
+      }
+     ],
+     "at": 0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.5
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "keyboard",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "key": "normal"
+       }
+      }
+     ],
+     "at": 0.07,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.5
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.16
+  },
+  {
+   "out": "opp_guard_low.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "keyboard",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "key": "normal"
+       }
+      }
+     ],
+     "at": 0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 0.8
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "keyboard",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "key": "normal"
+       }
+      }
+     ],
+     "at": 0.07,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 0.8
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.2
+  },
+  {
+   "out": "opp_guard_down.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "keyboard",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "key": "normal"
+       }
+      }
+     ],
+     "at": 0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.5
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "keyboard",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "key": "normal"
+       }
+      }
+     ],
+     "at": 0.07,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 0.8
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.2
+  },
+  {
+   "out": "foul_incoming_head.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "alarm",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 900,
+      "freq2": 1010,
+      "rate": 14.0,
+      "dur": 0.28,
+      "wave": "square"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 3000
+    },
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.28
+  },
+  {
+   "out": "foul_incoming_body.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "alarm",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 420,
+      "freq2": 470,
+      "rate": 14.0,
+      "dur": 0.28,
+      "wave": "square"
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 3000
+    },
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -9.0,
+   "max_loudness": -3.0,
+   "duration": 0.28
+  },
+  {
+   "out": "foul_mine.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "error",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 200,
+      "dur": 0.25
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 2500
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -7.0,
+   "max_loudness": -3.0,
+   "duration": 0.26
+  },
+  {
+   "out": "foul_guarded.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "solenoid",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {}
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.05
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.18
+  },
+  {
+   "out": "referee_warning.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "static",
+     "at": 0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.12
+     },
+     "fx": [
+      {
+       "type": "highpass",
+       "cutoff": 400
+      },
+      {
+       "type": "lowpass",
+       "cutoff": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "static",
+     "at": 0.2,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.12
+     },
+     "fx": [
+      {
+       "type": "highpass",
+       "cutoff": 400
+      },
+      {
+       "type": "lowpass",
+       "cutoff": 3500
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -8.0,
+   "max_loudness": -3.0,
+   "duration": 0.34
+  },
+  {
+   "out": "point_deducted.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "static",
+     "at": 0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.5
+     },
+     "fx": [
+      {
+       "type": "highpass",
+       "cutoff": 400
+      },
+      {
+       "type": "lowpass",
+       "cutoff": 3500
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "error",
+     "at": 0.45,
+     "gain": 1.0,
+     "params": {
+      "freq": 120,
+      "dur": 0.3
+     },
+     "fx": [
+      {
+       "type": "lowpass",
+       "cutoff": 1500
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.15
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.8
+  },
+  {
+   "out": "clinch_timer1.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": []
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -4.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "clinch_timer2.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.3
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -4.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "clinch_timer3.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.09,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.7
+      }
+     ]
+    },
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.18,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.7
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -4.0,
+   "max_loudness": -3.0,
+   "duration": 0.27
+  },
+  {
+   "out": "too_far.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.05,
+      "attack": 0.003,
+      "color": "pink"
+     },
+     "fx": [
+      {
+       "type": "lowpass",
+       "cutoff": 1200
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.1,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.05,
+      "attack": 0.003,
+      "color": "pink"
+     },
+     "fx": [
+      {
+       "type": "lowpass",
+       "cutoff": 1200
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -1.0,
+   "max_loudness": -3.0,
+   "duration": 0.17
+  },
+  {
+   "out": "menu_edge.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "keyboard",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "key": "normal"
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 0.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 2500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -5.0,
+   "max_loudness": -3.0,
+   "duration": 0.12
+  },
+  {
+   "out": "tick.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "blip",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 2000,
+      "dur": 0.015
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.005
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -14.0,
+   "max_loudness": -3.0,
+   "duration": 0.02
+  },
+  {
+   "out": "combo_tick.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "chips",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "action": "stack",
+      "count": 1
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 5000
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -8.0,
+   "max_loudness": -3.0,
+   "duration": 0.09
+  },
+  {
+   "out": "combo_break.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "glitch",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.14
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 2500
+    },
+    {
+     "type": "fade",
+     "out": 0.04
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -10.0,
+   "max_loudness": -3.0,
+   "duration": 0.15
+  },
+  {
+   "out": "progress0.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 380
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "progress1.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 427
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "progress2.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 479
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "progress3.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 537
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "progress4.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 603
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "progress5.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 677
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "progress6.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 760
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "progress7.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "freq": 853
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 0.1
+  },
+  {
+   "out": "flourish.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "riser",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.8,
+      "start": 150,
+      "end": 1800
+     },
+     "fx": [
+      {
+       "type": "lowpass",
+       "cutoff": 4000
+      }
+     ]
+    },
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.8,
+     "gain": 1.0,
+     "params": {
+      "freq": 700
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.88,
+     "gain": 1.0,
+     "params": {
+      "freq": 900
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "pop",
+     "at": 0.9600000000000001,
+     "gain": 1.0,
+     "params": {
+      "freq": 1150
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fade",
+     "out": 0.1
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -6.0,
+   "max_loudness": -3.0,
+   "duration": 1.15
+  },
+  {
+   "out": "countdown1.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.7
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.08
+  },
+  {
+   "out": "countdown2.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.35
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.08
+  },
+  {
+   "out": "countdown3.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "group",
+     "layers": [
+      {
+       "type": "sfx",
+       "kind": "clock_tick",
+       "at": 0.0,
+       "gain": 1.0,
+       "params": {
+        "dur": 0.1
+       }
+      }
+     ],
+     "at": 0.0,
+     "gain": 1.0,
+     "fx": [
+      {
+       "type": "speed",
+       "factor": 1.05
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4500
+    },
+    {
+     "type": "fade",
+     "out": 0.03
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -3.0,
+   "max_loudness": -3.0,
+   "duration": 0.08
+  },
+  {
+   "out": "getup_left.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "tone": 700
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.035,
+      "attack": 0.001
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 700,
+       "q": 4.0
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -1.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "getup_left_on.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "tone": 700
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 2000
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -7.0,
+   "max_loudness": -3.0,
+   "duration": 0.04
+  },
+  {
+   "out": "getup_right.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "tone": 1700
+     }
+    },
+    {
+     "type": "sfx",
+     "kind": "noise",
+     "at": 0.0,
+     "gain": 1.0,
+     "params": {
+      "dur": 0.035,
+      "attack": 0.001
+     },
+     "fx": [
+      {
+       "type": "bandpass",
+       "center": 1700,
+       "q": 4.0
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 4000
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -1.0,
+   "max_loudness": -3.0,
+   "duration": 0.05
+  },
+  {
+   "out": "getup_right_on.wav",
+   "sr": 48000,
+   "layers": [
+    {
+     "type": "sfx",
+     "kind": "click",
+     "at": 0.0,
+     "gain": 0.6,
+     "params": {
+      "tone": 1700
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "lowpass",
+     "cutoff": 2000
+    },
+    {
+     "type": "fade",
+     "out": 0.02
+    },
+    {
+     "type": "mono"
+    }
+   ],
+   "normalize": -7.0,
+   "max_loudness": -3.0,
+   "duration": 0.04
+  }
+ ]
+}

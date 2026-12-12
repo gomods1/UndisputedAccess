@@ -17,7 +17,7 @@ namespace UndisputedAccess.Fight
     /// footwork, the ring position, ropes and corners, guard and stance, taunts, shoves, fatigue, knockdowns and
     /// clinches, and colour lines when nothing happens. Spoken through <see cref="Speech.Comment"/> as soon as
     /// something happens (the screen reader queues it). Both boxers are named; left and right are always the
-    /// player's own. Levels (Config.Commentary): 1 big moments, 2 play by play, 3 everything.
+    /// player's own. Levels (Config.Commentary): 1 big moments (default: the cues tell every punch), 2 play by play, 3 everything.
     /// Silent in the tutorial and online.
     /// </summary>
     internal static class Commentator
@@ -457,7 +457,7 @@ namespace UndisputedAccess.Fight
                 {
                     string what = PunchWithTarget(s, HitOf(s, now));
                     if (s.Counter) Say(bestBig ? Loc.F("Big counter from {0}, a {1}!", "¡Gran contragolpe de {0}, un {1}!", a, what)
-                                               : Loc.F("{0} counters with a {1}", "{0} contragolpea con un {1}", a, what), 1);
+                                               : Loc.F("{0} counters with a {1}", "{0} contragolpea con un {1}", a, what), bestBig ? 1 : 2);
                     else if (bestBig) Say(Loc.F("{0} lands a huge {1}!", "¡{0} conecta un tremendo {1}!", a, what), 1);
                     else Say(Loc.F("{0} lands a {1}", "{0} conecta un {1}", a, what), 2);
                 }
@@ -486,7 +486,8 @@ namespace UndisputedAccess.Fight
                                : Loc.F("{0}, {1} punches, one lands, {2}", "{0}, {1} golpes, conecta uno, {2}", a, n, what))
                     : (bestBig ? Loc.F("{0}, {1} punches, {2} land, a huge {3}!", "¡{0}, {1} golpes, conectan {2}, un tremendo {3}!", a, n, landed, what)
                                : Loc.F("{0}, {1} punches, {2} land, {3}", "{0}, {1} golpes, conectan {2}, {3}", a, n, landed, what));
-                level = bestBig || landed >= 3 || best.Counter ? 1 : 2;
+                // Big moments only: the huge shots (the hit cues already tell every punch that lands).
+                level = bestBig ? 1 : 2;
             }
             // Everything: the whole combination, punch by punch.
             if (Level >= 3)
@@ -703,7 +704,8 @@ namespace UndisputedAccess.Fight
                         case BoxerState.Taunting: Say(Loc.F("{0} taunts {1}!", "¡{0} provoca a {1}!", n, o), 2); break;
                         case BoxerState.Push: Say(Loc.F("{0} shoves {1} away", "{0} empuja a {1}", n, o), 2); break;
                         case BoxerState.Stunned:
-                            if (now - StunSpokenAt[i] > 4f) { StunSpokenAt[i] = now; Say(Loc.G(Fe(mine), "{0} is stunned!", "¡{0} está aturdido!", "¡{0} está aturdida!", n), 1); }
+                            // A hit reaction, frequent in exchanges: play by play only (dazed is the real trouble, with its own cue).
+                            if (now - StunSpokenAt[i] > 4f) { StunSpokenAt[i] = now; Say(Loc.G(Fe(mine), "{0} is stunned!", "¡{0} está aturdido!", "¡{0} está aturdida!", n), 2); }
                             break;
                     }
                     LastState[i] = st;

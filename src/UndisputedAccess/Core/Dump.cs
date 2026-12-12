@@ -16,7 +16,47 @@ namespace UndisputedAccess.Core
         {
             try { Menus(); } catch (Exception ex) { Log.Error("Menu dump failed: " + ex); }
             try { Actions(); } catch (Exception ex) { Log.Error("Action dump failed: " + ex); }
+            try { Tutorial(); } catch (Exception ex) { Log.Error("Tutorial dump failed: " + ex); }
             Speech.Say("Dump written");
+        }
+
+        /// <summary>The tutorial's chapters and stages (loaded with the tutorial): dialogue, task and tooltip keys with their text.</summary>
+        internal static void Tutorial()
+        {
+            var chapters = Resources.FindObjectsOfTypeAll<Il2CppSCI.Undisputed.Tutorial.TutorialChapterData>();
+            if (chapters == null || chapters.Length == 0) return;
+            var lm = Il2CppSCI.Undisputed.Localisation.LocalisationManager.instance;
+            var table = lm != null ? lm.currentLocale : null;
+            string T(string key) => key != null && table != null && table.ContainsKey(key) ? Esc(table[key]) : "-";
+            var sb = new StringBuilder();
+            foreach (var c in chapters)
+            {
+                sb.AppendLine($"== chapter '{c.chapterName}' ({c.name})");
+                if (c.tutorialStageData == null) continue;
+                foreach (var st in c.tutorialStageData)
+                {
+                    if (st == null) continue;
+                    sb.AppendLine($"  -- stage {st.GetIl2CppType().Name} '{st.stageName}' progress={st.progressTextKey} = {T(st.progressTextKey)}");
+                    if (st.dialogueTexts != null) foreach (var k in st.dialogueTexts) sb.AppendLine($"     dialogue {k} = {T(k)}");
+                    var ko = st.TryCast<Il2CppSCI.Undisputed.Tutorial.KOMinigameStageData>();
+                    if (ko?.postKnockoutDialogue != null) foreach (var k in ko.postKnockoutDialogue) sb.AppendLine($"     after-ko {k} = {T(k)}");
+                    if (st.randomTooltip != null) foreach (var t in st.randomTooltip) sb.AppendLine($"     random-tip {t?.localisationKey} = {T(t?.localisationKey)}");
+                    if (st.reminderTooltip != null) foreach (var t in st.reminderTooltip) sb.AppendLine($"     reminder-tip {t?.localisationKey} = {T(t?.localisationKey)}");
+                    if (st.targetValueTooltip != null) foreach (var t in st.targetValueTooltip) sb.AppendLine($"     value-tip {t?.localisationKey} = {T(t?.localisationKey)}");
+                    if (st.actionPerformedTooltip != null) foreach (var t in st.actionPerformedTooltip) sb.AppendLine($"     action-tip {t?.localisationKey} = {T(t?.localisationKey)}");
+                }
+            }
+            if (table != null)
+            {
+                sb.AppendLine("== table entries about the tutorial, blocking and the guard");
+                foreach (var kv in table)
+                {
+                    string k = kv.Key ?? "";
+                    if (k.Contains("TUTORIAL") || k.Contains("BLOCK") || k.Contains("GUARD") || k.Contains("CONTROL"))
+                        sb.AppendLine($"  {k} = {Esc(kv.Value)}");
+                }
+            }
+            Log.WriteFile("dump_tutorial.txt", sb.ToString());
         }
 
         internal static void Menus()

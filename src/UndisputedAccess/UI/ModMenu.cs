@@ -40,6 +40,22 @@ namespace UndisputedAccess.UI
         {
             new Item
             {
+                Name = () => Loc.L("Sound lessons", "Lecciones de sonidos"),
+                Value = () => Loc.L("Enter to start", "Intro para empezar"),
+                Change = d => { Close(false); SoundGuide.PlayLessons(null); },
+                Help = () => Loc.L("Every fight sound explained and played, lesson by lesson: your punches, punches coming at you, defence, distance and the ring, the opponent, your condition, rounds, fouls, getting up. The game's tutorial plays each lesson before its drills. Shift F11 anywhere.",
+                                   "Cada sonido del combate explicado y reproducido, lección a lección: tus golpes, golpes que te llegan, defensa, distancia y ring, el rival, tu estado, asaltos, faltas, levantarte. El tutorial del juego reproduce cada lección antes de sus ejercicios. Mayúscula F11 en cualquier momento."),
+            },
+            new Item
+            {
+                Name = () => Loc.L("Sound glossary", "Glosario de sonidos"),
+                Value = () => Loc.L("Enter to open", "Intro para abrir"),
+                Change = d => { Close(false); SoundGuide.OpenGlossary(); },
+                Help = () => Loc.L("Look up any sound: up and down through the sounds, left and right through the lessons, Enter plays it again. F11 anywhere.",
+                                   "Busca cualquier sonido: arriba y abajo por los sonidos, izquierda y derecha por las lecciones, Intro lo repite. F11 en cualquier momento."),
+            },
+            new Item
+            {
                 Name = () => Loc.L("Commentary", "Comentarios"),
                 Value = () => Loc.Get("comm" + Config.Commentary),
                 Change = d => Config.Commentary = Wrap(Config.Commentary, d, 4),
@@ -75,20 +91,20 @@ namespace UndisputedAccess.UI
                 Name = () => Loc.L("Foul cues", "Sonidos de faltas"),
                 Value = () => OnOff(Config.FoulCues),
                 Change = d => { Config.FoulCues = !Config.FoulCues; if (Config.FoulCues) Cues.Play("referee_warning"); },
-                Help = () => Loc.L("Sounds for the opponent's illegal blows, your own, referee warnings and point deductions. F11 plays them all.", "Sonidos para los golpes ilegales del rival, los tuyos, los avisos del árbitro y los puntos quitados. F11 los reproduce todos."),
+                Help = () => Loc.L("Sounds for the opponent's illegal blows, your own, referee warnings and point deductions. The sound glossary, F11, plays them all.", "Sonidos para los golpes ilegales del rival, los tuyos, los avisos del árbitro y los puntos quitados. El glosario de sonidos, F11, los reproduce todos."),
             },
             new Item
             {
                 Name = () => Loc.L("Clinch timer", "Tiempo de clinch"),
                 Value = () => OnOff(Config.ClinchTimer),
                 Change = d => { Config.ClinchTimer = !Config.ClinchTimer; if (Config.ClinchTimer) Cues.Play("clinch_timer3"); },
-                Help = () => Loc.L("In a clinch, rising ticks at half, three quarters and almost all of the time the referee allows, so you can let go before a holding warning.", "En un clinch, tics cada vez más agudos a la mitad, a tres cuartos y casi al final del tiempo que permite el árbitro, para soltar antes de un aviso por agarrar."),
+                Help = () => Loc.L("In a clinch, clock ticks, higher each time, at half, three quarters and almost all of the time the referee allows, so you can let go before a holding warning.", "En un clinch, tics de reloj cada vez más agudos a la mitad, a tres cuartos y casi al final del tiempo que permite el árbitro, para soltar antes de un aviso por agarrar."),
             },
             new Item
             {
                 Name = () => Loc.L("Audio cues", "Sonidos de ayuda"),
                 Value = () => OnOff(Config.Cues),
-                Change = d => { Config.Cues = !Config.Cues; if (Config.Cues) Cues.Play("hit"); },
+                Change = d => { Config.Cues = !Config.Cues; if (Config.Cues) Cues.Play("land_face"); },
                 Help = () => Loc.L("All the mod's sounds. F7 does the same anywhere.", "Todos los sonidos del mod. F7 hace lo mismo en cualquier momento."),
             },
             new Item
@@ -100,7 +116,7 @@ namespace UndisputedAccess.UI
                     int v = (int)Math.Round(Config.CueVolume * 10) + d;
                     v = v < 1 ? 10 : v > 10 ? 1 : v;
                     Config.CueVolume = v / 10f;
-                    Cues.Play("hit");
+                    Cues.Play("land_face");
                 },
                 Help = () => Loc.L("Left and right in steps of 10 percent.", "Izquierda y derecha en pasos de 10 por ciento."),
             },
@@ -109,7 +125,7 @@ namespace UndisputedAccess.UI
                 Name = () => Loc.L("Opponent locator", "Localizador del rival"),
                 Value = () => OnOff(Config.Locator),
                 Change = d => Config.Locator = !Config.Locator,
-                Help = () => Loc.L("A soft tick that follows the opponent: faster when closer, on their side, higher in front, lower behind. Shift F3 anywhere.", "Un tic suave que sigue al rival: más rápido cuanto más cerca, de su lado, más agudo delante, más grave detrás. Mayúscula F3 en cualquier momento."),
+                Help = () => Loc.L("A soft tick that follows the opponent: faster when closer, on their side, higher in front, lower behind, quiet while punches fly. Shift F3 anywhere.", "Un tic suave que sigue al rival: más rápido cuanto más cerca, de su lado, más agudo delante, más grave detrás, callado mientras vuelan los golpes. Mayúscula F3 en cualquier momento."),
             },
             new Item
             {
@@ -170,12 +186,12 @@ namespace UndisputedAccess.UI
             Speech.SayMenu(intro + Line(true));
         }
 
-        private static void Close()
+        private static void Close(bool speak = true)
         {
             Open = false;
             // Keep the controller neutral until the closing key is let go, so Escape does not reach the game as B.
             _releasing = true;
-            Speech.SayMenu(Loc.L("Mod settings closed", "Ajustes del mod cerrados"));
+            if (speak) Speech.SayMenu(Loc.L("Mod settings closed", "Ajustes del mod cerrados"));
         }
 
         private static string Line(bool withHelp)
@@ -198,7 +214,8 @@ namespace UndisputedAccess.UI
         {
             var it = _items[_index];
             try { it.Change(d); } catch (Exception ex) { Log.Warn("Setting change failed: " + ex.Message); }
-            Speech.SayMenu(it.Value());
+            // An action that closed the menu (the sound lessons, the glossary) speaks for itself.
+            if (Open) Speech.SayMenu(it.Value());
         }
 
         /// <summary>Main thread, every frame (before the other mod keys). Returns true while the menu owns the input.</summary>
@@ -209,7 +226,7 @@ namespace UndisputedAccess.UI
                 bool held = VirtualPad.RawPadButtons != 0;
                 foreach (int vk in new[] { Keys.VK_ESCAPE, Keys.VK_BACK, Keys.VK_RETURN, Keys.VK_SPACE, Keys.VK_UP, Keys.VK_DOWN, Keys.VK_LEFT, Keys.VK_RIGHT, Keys.VK_F1, Keys.VK_SHIFT })
                     if (Keys.Down(vk)) held = true;
-                if (!held) { _releasing = false; VirtualPad.Suspended = false; }
+                if (!held) { _releasing = false; VirtualPad.Suspended = SoundGuide.OwnsInput; }
                 return true;
             }
             if (!Open) return false;
